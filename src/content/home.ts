@@ -18,7 +18,7 @@ export const homeContent = {
   support: [
     "Van het <a href=\"/keerklepcontrole\">controleren van terugstroombeveiligingen</a> en het <a href=\"/chemische-reiniging-desinfectie-drinkwaterinstallatie\">reinigen en desinfecteren van waterleidingen</a> tot het <a href=\"/legionella-risicoanalyse-beheersplan\">opsporen van risicovolle situaties</a> en het <a href=\"/drinkwaterinstallatie-aanpassen\">aanpassen van drinkwaterinstallaties</a>.",
     "Wij ondersteunen bedrijven, instellingen en vastgoedeigenaren bij uiteenlopende vraagstukken rondom de veiligheid en kwaliteit van drinkwater.",
-    "Of het nu gaat om een periodieke controle, een <a href=\"/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem\">bestaande legionellaoverschrijding</a>, vervuiling in de leidingen of het oplossen van technische gebreken: wij denken met u mee en stemmen onze werkzaamheden af op de situatie.",
+    "Of het nu gaat om een periodieke controle, een <a href=\"/thermische-desinfectie-drinkwaterleidingen\">bestaande legionellaoverschrijding</a>, vervuiling in de leidingen of het oplossen van technische gebreken: wij denken met u mee en stemmen onze werkzaamheden af op de situatie.",
   ],
   closing: "Eén aanspreekpunt voor praktische oplossingen en een veilige drinkwaterinstallatie.",
   photos: [

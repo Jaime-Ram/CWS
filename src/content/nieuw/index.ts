@@ -10,6 +10,7 @@ import stinkend from "./kraanwater-ruikt-naar-rotte-eieren.json";
 import aanpassen from "./drinkwaterinstallatie-aanpassen.json";
 import beheer from "./legionellabeheersplan-uitvoeren.json";
 import spoed from "./legionella-overschrijding.json";
+import thermisch from "./thermische-desinfectie-drinkwaterleidingen.json";
 
 /**
  * Nieuwe teksten van de klant (Teksten website.zip, nov 2026). De tekst zelf komt
@@ -46,6 +47,30 @@ export type NieuwePagina = {
 };
 
 export const nieuwePaginas: NieuwePagina[] = [
+  {
+    bron: thermisch,
+    oudeSlug: "thermisch-desinfecteren-van-een-drinkwaterleidingsysteem",
+    navName: "Thermisch desinfecteren",
+    seo: {
+      title: "Thermische desinfectie drinkwaterleidingen | Legionella bestrijden",
+      description:
+        "Legionella bestrijden met thermische desinfectie? Lees hoe drinkwaterleidingen met hoge temperaturen worden behandeld en wanneer deze methode geschikt is.",
+    },
+    image: "/images/nieuw/thermische-desinfectie-drinkwaterleidingen.jpg",
+    bewerkingen: [
+      {
+        find: "Wilt u weten of thermische desinfectie geschikt is voor uw drinkwaterinstallatie? Neem contact met ons op voor advies of een vrijblijvende offerte.</strong></p>",
+        replace: "Wilt u weten of thermische desinfectie geschikt is voor uw drinkwaterinstallatie? Neem contact met ons op voor advies of een vrijblijvende offerte.</strong></p>\n<p><a class=\"cws-cta\" href=\"/offerte-aanvragen\">Vraag vrijblijvend een offerte aan</a></p>",
+        why: "Offerteknop onder de afsluiting, zoals op de andere dienstpagina's.",
+      },
+    ],
+    gerelateerd: [
+      { label: "Chemische desinfectie van drinkwaterleidingen", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
+      { label: "Legionella bestrijden", href: "/legionella-overschrijding" },
+      { label: "Waterleiding reinigen en desinfecteren", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
+      { label: "Legionella risicoanalyse en beheersplan", href: "/legionella-risicoanalyse-beheersplan" },
+    ],
+  },
   {
     bron: spoed,
     navName: "Spoedhulp bij uitbraak",

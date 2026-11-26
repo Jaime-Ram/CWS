@@ -75,7 +75,7 @@ export const menu = [
       { label: "Aanpassen drinkwaterinstallatie", href: "/drinkwaterinstallatie-aanpassen" },
       { label: "Uitvoering beheersmaatregelen", href: "/legionellabeheersplan-uitvoeren" },
       { label: "Spoedhulp bij uitbraak", href: "/legionella-overschrijding" },
-      { label: "Thermisch desinfecteren", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
+      { label: "Thermisch desinfecteren", href: "/thermische-desinfectie-drinkwaterleidingen" },
       { label: "Koeltoren reinigen en desinfecteren", href: "/koeltoren-reinigen-en-desinfecteren" },
     ],
   },
