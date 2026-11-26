@@ -11,6 +11,7 @@ import aanpassen from "./drinkwaterinstallatie-aanpassen.json";
 import beheer from "./legionellabeheersplan-uitvoeren.json";
 import spoed from "./legionella-overschrijding.json";
 import thermisch from "./thermische-desinfectie-drinkwaterleidingen.json";
+import preventie from "./legionellapreventie.json";
 
 /**
  * Nieuwe teksten van de klant (Teksten website.zip, nov 2026). De tekst zelf komt
@@ -47,6 +48,31 @@ export type NieuwePagina = {
 };
 
 export const nieuwePaginas: NieuwePagina[] = [
+  {
+    bron: preventie,
+    oudeSlug: "legionellapreventie",
+    navName: "Legionellapreventie",
+    seo: {
+      title: "Legionellapreventie en legionellabeheer | Clean Water Systems",
+      description:
+        "Legionellapreventie voor bedrijven en instellingen. Van controles en spoelwerkzaamheden tot reiniging, desinfectie en verbetering van drinkwaterinstallaties.",
+    },
+    bewerkingen: [
+      {
+        find: "<p>Meer informatie over de waterwerkbladen?  klik op onderstaande link    https://www.infodwi.nl/waterwerkbladen/</p>",
+        replace: "<p>Meer informatie over de waterwerkbladen? Klik op onderstaande link:<br><a href=\"https://www.infodwi.nl/waterwerkbladen/\" target=\"_blank\" rel=\"noopener noreferrer\">www.infodwi.nl/waterwerkbladen</a></p>",
+        why: "Het webadres van de waterwerkbladen als klikbare link.",
+      },
+    ],
+    gerelateerd: [
+      { label: "Chemische reiniging en desinfectie", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
+      { label: "Keerklepcontrole", href: "/keerklepcontrole" },
+      { label: "Dode leidingdelen verwijderen", href: "/aanpassen-drinkwaterinstallatie" },
+      { label: "Boilerreiniging", href: "/boiler-reiniging" },
+      { label: "Watermonstername", href: "/legionella-watermonsters" },
+      { label: "Spoedhulp bij een legionella-overschrijding", href: "/legionella-overschrijding" },
+    ],
+  },
   {
     bron: thermisch,
     oudeSlug: "thermisch-desinfecteren-van-een-drinkwaterleidingsysteem",
