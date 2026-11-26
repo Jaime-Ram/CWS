@@ -12,6 +12,7 @@ import beheer from "./legionellabeheersplan-uitvoeren.json";
 import spoed from "./legionella-overschrijding.json";
 import thermisch from "./thermische-desinfectie-drinkwaterleidingen.json";
 import preventie from "./legionellapreventie.json";
+import koeltoren from "./koeltoren-reinigen-desinfecteren.json";
 
 /**
  * Nieuwe teksten van de klant (Teksten website.zip, nov 2026). De tekst zelf komt
@@ -48,6 +49,23 @@ export type NieuwePagina = {
 };
 
 export const nieuwePaginas: NieuwePagina[] = [
+  {
+    bron: koeltoren,
+    oudeSlug: "koeltoren-reinigen-en-desinfecteren",
+    navName: "Koeltoren reinigen en desinfecteren",
+    seo: {
+      title: "Koeltoren reinigen en desinfecteren tegen legionella",
+      description:
+        "Koeltoren reinigen en desinfecteren? Voorkom legionellagroei met grondige reiniging, biofilmverwijdering en periodieke legionellacontrole.",
+    },
+    image: "/images/nieuw/koeltoren-reinigen-desinfecteren.jpg",
+    gerelateerd: [
+      { label: "Legionellapreventie", href: "/legionellapreventie" },
+      { label: "Reinigen en desinfecteren van drinkwaterinstallaties", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
+      { label: "Legionellaonderzoek en watermonstername", href: "/legionella-watermonsters" },
+      { label: "Watermonsters voor koeltorens", href: "/watermonsters-koeltorens-overige-installaties" },
+    ],
+  },
   {
     bron: preventie,
     oudeSlug: "legionellapreventie",

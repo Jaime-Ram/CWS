@@ -76,7 +76,7 @@ export const menu = [
       { label: "Uitvoering beheersmaatregelen", href: "/legionellabeheersplan-uitvoeren" },
       { label: "Spoedhulp bij uitbraak", href: "/legionella-overschrijding" },
       { label: "Thermisch desinfecteren", href: "/thermische-desinfectie-drinkwaterleidingen" },
-      { label: "Koeltoren reinigen en desinfecteren", href: "/koeltoren-reinigen-en-desinfecteren" },
+      { label: "Koeltoren reinigen en desinfecteren", href: "/koeltoren-reinigen-desinfecteren" },
     ],
   },
   { label: "Veelgestelde vragen", href: "/veelgestelde-vragen" },
