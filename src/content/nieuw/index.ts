@@ -4,6 +4,7 @@ import sediment from "./sediment-verwijderen-uit-boilers.json";
 import boiler from "./boilerreiniging.json";
 import douchekoppen from "./anti-legionella-douchekoppen-filters.json";
 import watermonsters from "./legionella-watermonsters.json";
+import watermonstersOverig from "./watermonsters-koeltorens-overige-installaties.json";
 
 /**
  * Nieuwe teksten van de klant (Teksten website.zip, nov 2026). De tekst zelf komt
@@ -24,8 +25,8 @@ type Bewerking = { find: string; replace: string; why: string };
 
 export type NieuwePagina = {
   bron: Bron;
-  /** Adres van de pagina op de oude site; verwijst voortaan door. */
-  oudeSlug: string;
+  /** Adres van de pagina op de oude site; verwijst voortaan door. Leeg bij een nieuwe pagina. */
+  oudeSlug?: string;
   navName: string;
   /** Alleen als het SEO-advies een andere H1 voorstelt dan het document. */
   h1?: string;
@@ -38,6 +39,27 @@ export type NieuwePagina = {
 };
 
 export const nieuwePaginas: NieuwePagina[] = [
+  {
+    bron: watermonstersOverig,
+    navName: "Watermonsters overig",
+    seo: {
+      title: "Watermonsters voor koeltorens en waterinstallaties | Clean Water Systems",
+      description:
+        "Watermonsters van koeltorens, koelwater en proceswater laten onderzoeken? Wij coördineren monstername en analyse door een geaccrediteerd laboratorium.",
+    },
+    bewerkingen: [
+      {
+        find: "zorgen voor een passende aanpak.</strong></p>",
+        replace:
+          'zorgen voor een passende aanpak.</strong></p>\n<p><a class="cws-cta" href="/offerte-aanvragen">Vraag vrijblijvend een offerte aan</a></p>',
+        why: "Offerteknop onder de afsluiting, zoals op de andere dienstpagina's.",
+      },
+    ],
+    gerelateerd: [
+      { label: "Legionella watermonsters", href: "/legionella-watermonsters" },
+      { label: "Koeltoren reinigen en desinfecteren", href: "/koeltoren-reinigen-en-desinfecteren" },
+    ],
+  },
   {
     bron: watermonsters,
     oudeSlug: "legionella-watermonsters",
@@ -252,7 +274,9 @@ export const nieuwePaginas: NieuwePagina[] = [
 
 /** Oude adressen die naar een nieuw adres zijn verhuisd (voor redirects en links). */
 export const verhuisd: Record<string, string> = Object.fromEntries(
-  nieuwePaginas.filter((p) => p.oudeSlug !== p.bron.slug).map((p) => [`/${p.oudeSlug}`, `/${p.bron.slug}`]),
+  nieuwePaginas
+    .filter((p) => p.oudeSlug && p.oudeSlug !== p.bron.slug)
+    .map((p) => [`/${p.oudeSlug}`, `/${p.bron.slug}`]),
 );
 
 /** Zet links naar verhuisde pagina's (en de pagina's eronder) om naar het nieuwe adres. */

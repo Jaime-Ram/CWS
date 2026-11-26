@@ -63,6 +63,7 @@ export const menu = [
       { label: "Boilers reinigen", href: "/boilerreiniging" },
       { label: "Anti-legionella douchekoppen", href: "/anti-legionella-douchekoppen-filters" },
       { label: "Watermonsters legionella", href: "/legionella-watermonsters" },
+      { label: "Watermonsters overig", href: "/watermonsters-koeltorens-overige-installaties" },
     ],
   },
   {

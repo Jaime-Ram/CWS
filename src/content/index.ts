@@ -1,7 +1,15 @@
 import pagesJson from "./pages.json";
 import sharedJson from "./shared.json";
 import { applyFixes, fixShared } from "./fixes";
-import { herschrijfLinks, nieuwAdres, nieuwePaginas, pasToe, productVolgorde, verzendkosten } from "./nieuw";
+import {
+  herschrijfLinks,
+  nieuwAdres,
+  nieuwePaginas,
+  pasToe,
+  productVolgorde,
+  verzendkosten,
+  type NieuwePagina,
+} from "./nieuw";
 
 /**
  * Inhoud van de oude cleanwatersystems.nl, één op één overgenomen uit het
@@ -42,12 +50,28 @@ export type ContentPage = {
 export type Card = { title: string; text: string; image: string | null; href: string | null };
 
 /** Nieuwe teksten van de klant vervangen de oude pagina op dezelfde plek. */
-const vervangen = new Map(nieuwePaginas.map((p) => [p.oudeSlug, p]));
+const vervangen = new Map(nieuwePaginas.filter((p) => p.oudeSlug).map((p) => [p.oudeSlug!, p]));
 
 const relink = (blocks: Block[]) =>
   blocks.map((b) => (b.type === "html" ? { ...b, html: herschrijfLinks(b.html) } : b));
 
-export const pages: ContentPage[] = applyFixes(pagesJson as ContentPage[]).map((oud) => {
+const alsPagina = (nieuw: NieuwePagina, oud?: ContentPage): ContentPage => ({
+  oldPath: oud?.oldPath ?? "",
+  slug: nieuw.bron.slug,
+  kind: "page",
+  title: nieuw.seo.title,
+  description: nieuw.seo.description,
+  h1: nieuw.h1 ?? nieuw.bron.h1,
+  navName: nieuw.navName,
+  image: nieuw.image ?? oud?.image ?? null,
+  product: null,
+  blocks: [{ type: "html", html: herschrijfLinks(pasToe(nieuw)) }],
+  faqTitle: nieuw.faqTitle ?? nieuw.bron.faqTitle,
+  faq: nieuw.bron.faq,
+  gerelateerd: nieuw.gerelateerd?.map((l) => ({ ...l, href: nieuwAdres(l.href) })),
+});
+
+const bestaand: ContentPage[] = applyFixes(pagesJson as ContentPage[]).map((oud) => {
   const nieuw = vervangen.get(oud.slug);
   if (!nieuw)
     return {
@@ -56,22 +80,14 @@ export const pages: ContentPage[] = applyFixes(pagesJson as ContentPage[]).map((
       blocks: relink(oud.blocks),
       product: oud.product && { ...oud.product, shipping: verzendkosten },
     };
-  return {
-    oldPath: oud.oldPath,
-    slug: nieuw.bron.slug,
-    kind: "page",
-    title: nieuw.seo.title,
-    description: nieuw.seo.description,
-    h1: nieuw.h1 ?? nieuw.bron.h1,
-    navName: nieuw.navName,
-    image: nieuw.image ?? oud.image,
-    product: null,
-    blocks: [{ type: "html", html: herschrijfLinks(pasToe(nieuw)) }],
-    faqTitle: nieuw.faqTitle ?? nieuw.bron.faqTitle,
-    faq: nieuw.bron.faq,
-    gerelateerd: nieuw.gerelateerd?.map((l) => ({ ...l, href: nieuwAdres(l.href) })),
-  };
+  return alsPagina(nieuw, oud);
 });
+
+/** Helemaal nieuwe pagina's (zonder oude tegenhanger) komen erachter. */
+export const pages: ContentPage[] = [
+  ...bestaand,
+  ...nieuwePaginas.filter((p) => !p.oudeSlug).map((p) => alsPagina(p)),
+];
 
 const fixBlocks = (blocks: Block[]) =>
   relink(blocks.map((b) => (b.type === "html" ? { ...b, html: fixShared(b.html) } : b)));
