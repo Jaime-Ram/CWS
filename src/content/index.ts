@@ -1,7 +1,7 @@
 import pagesJson from "./pages.json";
 import sharedJson from "./shared.json";
 import { applyFixes, fixShared } from "./fixes";
-import { herschrijfLinks, nieuwAdres, nieuwePaginas, pasToe } from "./nieuw";
+import { herschrijfLinks, nieuwAdres, nieuwePaginas, pasToe, productVolgorde, verzendkosten } from "./nieuw";
 
 /**
  * Inhoud van de oude cleanwatersystems.nl, één op één overgenomen uit het
@@ -49,7 +49,13 @@ const relink = (blocks: Block[]) =>
 
 export const pages: ContentPage[] = applyFixes(pagesJson as ContentPage[]).map((oud) => {
   const nieuw = vervangen.get(oud.slug);
-  if (!nieuw) return { ...oud, blocks: relink(oud.blocks) };
+  if (!nieuw)
+    return {
+      ...oud,
+      slug: nieuwAdres(`/${oud.slug}`).slice(1),
+      blocks: relink(oud.blocks),
+      product: oud.product && { ...oud.product, shipping: verzendkosten },
+    };
   return {
     oldPath: oud.oldPath,
     slug: nieuw.bron.slug,
@@ -61,7 +67,7 @@ export const pages: ContentPage[] = applyFixes(pagesJson as ContentPage[]).map((
     image: nieuw.image ?? oud.image,
     product: null,
     blocks: [{ type: "html", html: herschrijfLinks(pasToe(nieuw)) }],
-    faqTitle: nieuw.bron.faqTitle,
+    faqTitle: nieuw.faqTitle ?? nieuw.bron.faqTitle,
     faq: nieuw.bron.faq,
     gerelateerd: nieuw.gerelateerd?.map((l) => ({ ...l, href: nieuwAdres(l.href) })),
   };
@@ -102,7 +108,8 @@ export function getPage(slug: string) {
 
 export const home = bySlug.get("")!;
 
-export const products = pages.filter((p) => p.kind === "product");
+const volgorde = (p: ContentPage) => productVolgorde.indexOf(p.slug.split("/").pop()!);
+export const products = pages.filter((p) => p.kind === "product").sort((a, b) => volgorde(a) - volgorde(b));
 
 /** Landingspagina's per onderwerp: /lp/<onderwerp> met eronder steden of branches. */
 export const landingTopics = pages

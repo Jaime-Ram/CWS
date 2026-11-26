@@ -281,6 +281,11 @@
     vertical-align: top;
   }
 
+  .prose-cws .cws-noot {
+    font-size: 15px;
+    color: var(--color-neutral-500);
+  }
+
   /* Meerdere foto's achter elkaar: naast elkaar in één rij. */
   .prose-cws .cws-fotos {
     display: flex;

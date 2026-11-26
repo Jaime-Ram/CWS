@@ -61,7 +61,7 @@ export const menu = [
       { label: "Keerklepcontrole", href: "/keerklepcontrole" },
       { label: "Sediment verwijderen uit boilers", href: "/sediment-verwijderen-uit-boilers" },
       { label: "Boilers reinigen", href: "/boilerreiniging" },
-      { label: "Anti-legionella douchekoppen", href: "/legionella-douchekoppen" },
+      { label: "Anti-legionella douchekoppen", href: "/anti-legionella-douchekoppen-filters" },
       { label: "Watermonsters legionella", href: "/legionella-watermonsters" },
     ],
   },

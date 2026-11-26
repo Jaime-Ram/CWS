@@ -47,7 +47,10 @@ const nextConfig: NextConfig = {
   compress: true,
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
-    return [...legacy, ...interim.map(([from, to]) => [from, nieuwAdres(to)] as const), ...Object.entries(verhuisd)].map(
+    return [...legacy, ...interim.map(([from, to]) => [from, nieuwAdres(to)] as const), ...Object.entries(verhuisd).flatMap(([from, to]) => [
+        [from, to] as const,
+        [`${from}/:rest*`, `${to}/:rest*`] as const,
+      ])].map(
       ([source, destination]) => ({ source, destination, permanent: true }),
     );
   },

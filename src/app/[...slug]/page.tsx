@@ -111,7 +111,7 @@ export default async function Page({ params }: Props) {
         ) : (
           <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-14 max-lg:grid-cols-1 max-lg:gap-10">
             <article className="min-w-0">
-              <ContentBlocks blocks={page.blocks} poster={page.image} />
+              <BlocksMetProducten page={page} />
               {page.gerelateerd && page.gerelateerd.length > 0 && (
                 <nav aria-label="Gerelateerde diensten" className="card mt-10 p-6">
                   <h2 className="text-[18px]">Gerelateerde diensten</h2>
@@ -145,7 +145,6 @@ export default async function Page({ params }: Props) {
         </Section>
       )}
 
-      {page.slug === "legionella-douchekoppen" && <ProductGrid />}
       <RelatedLanding page={page} />
 
       {page.kind !== "legal" && page.kind !== "form" && (
@@ -227,11 +226,26 @@ function ProductBody({ page }: { page: ContentPage }) {
   );
 }
 
+/** De douchekoppen komen op de plek van de markering in de tekst (data-producten). */
+function BlocksMetProducten({ page }: { page: ContentPage }) {
+  const marker = "<div data-producten></div>";
+  const i = page.blocks.findIndex((b) => b.type === "html" && b.html.includes(marker));
+  if (i < 0) return <ContentBlocks blocks={page.blocks} poster={page.image} />;
+  const [voor, na] = (page.blocks[i] as { html: string }).html.split(marker);
+  return (
+    <>
+      <ContentBlocks blocks={[...page.blocks.slice(0, i), { type: "html", html: voor }]} poster={page.image} />
+      <div className="my-8">
+        <ProductGrid />
+      </div>
+      <ContentBlocks blocks={[{ type: "html", html: na }, ...page.blocks.slice(i + 1)]} poster={page.image} />
+    </>
+  );
+}
+
 function ProductGrid() {
   return (
-    <Section className="pt-0">
-      <SectionHead title="Onze legionella douchekoppen" />
-      <div className="mt-10 grid grid-cols-4 gap-5 max-lg:grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1">
+    <div className="grid grid-cols-3 gap-4 max-md:grid-cols-2">
         {products.map((p) => (
           <Link
             key={p.slug}
@@ -260,8 +274,7 @@ function ProductGrid() {
             </div>
           </Link>
         ))}
-      </div>
-    </Section>
+    </div>
   );
 }
 

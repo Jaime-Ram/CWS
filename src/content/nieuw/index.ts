@@ -2,6 +2,7 @@ import keerklep from "./keerklepcontrole.json";
 import risico from "./legionella-risicoanalyse-beheersplan.json";
 import sediment from "./sediment-verwijderen-uit-boilers.json";
 import boiler from "./boilerreiniging.json";
+import douchekoppen from "./anti-legionella-douchekoppen-filters.json";
 
 /**
  * Nieuwe teksten van de klant (Teksten website.zip, nov 2026). De tekst zelf komt
@@ -27,6 +28,7 @@ export type NieuwePagina = {
   navName: string;
   /** Alleen als het SEO-advies een andere H1 voorstelt dan het document. */
   h1?: string;
+  faqTitle?: string;
   seo: { title: string; description: string };
   image?: string;
   bewerkingen?: Bewerking[];
@@ -35,6 +37,30 @@ export type NieuwePagina = {
 };
 
 export const nieuwePaginas: NieuwePagina[] = [
+  {
+    bron: douchekoppen,
+    oudeSlug: "legionella-douchekoppen",
+    navName: "Anti-legionella douchekoppen",
+    faqTitle: "Veelgestelde vragen",
+    seo: {
+      title: "Anti-legionelladouchekoppen en filters kopen",
+      description:
+        "Anti-legionellafilters en douchekoppen bij legionellaoverschrijding. Beperk blootstelling aan legionella met tijdelijke bescherming en deskundig advies.",
+    },
+    image: "/images/nieuw/anti-legionella-douchekop-monteren.jpg",
+    bewerkingen: [
+      {
+        find: "<h2>(let op, verzendkosten Nederland en België € 22,50 ex btw)</h2>",
+        replace: '<div data-producten></div>\n<p class="cws-noot">(let op, verzendkosten Nederland en België € 22,50 ex btw)</p>',
+        why: "Douchekoppen op de plek en in de volgorde van het document; de verzendkostenregel eronder.",
+      },
+      {
+        find: "<p><a class=\"cws-cta\" href=\"/offerte-aanvragen\">Vraag vrijblijvend een offerte aan</a></p>\n<h2>Waarom een anti-legionelladouchekop of filter?</h2>",
+        replace: "<p><a class=\"cws-cta\" href=\"/offerte-aanvragen\">Vraag vrijblijvend een offerte aan</a></p>\n<p><img src=\"/images/nieuw/anti-legionella-douchekop-monteren.jpg\" alt=\"Anti-legionelladouchekop met filter wordt gemonteerd\"></p>\n<h2>Waarom een anti-legionelladouchekop of filter?</h2>",
+        why: "Foto van de klant uit de map, met beschrijvende bestandsnaam.",
+      },
+    ],
+  },
   {
     bron: boiler,
     oudeSlug: "boiler-reiniging",
@@ -203,10 +229,36 @@ export const verhuisd: Record<string, string> = Object.fromEntries(
   nieuwePaginas.filter((p) => p.oudeSlug !== p.bron.slug).map((p) => [`/${p.oudeSlug}`, `/${p.bron.slug}`]),
 );
 
-/** Zet links naar verhuisde pagina's om naar het nieuwe adres. */
+/** Zet links naar verhuisde pagina's (en de pagina's eronder) om naar het nieuwe adres. */
 export function nieuwAdres(href: string) {
-  return verhuisd[href] ?? href;
+  for (const [oud, nieuw] of Object.entries(verhuisd)) {
+    if (href === oud) return nieuw;
+    if (href.startsWith(`${oud}/`)) return nieuw + href.slice(oud.length);
+  }
+  return href;
 }
+
+/** Volgorde van de douchekoppen zoals de klant die opgaf (nov 2026), op oude slug. */
+export const productVolgorde = [
+  "handdouche-magna-pro-chroom",
+  "handdouche-magna-pro-vervangfilter",
+  "handdouche-magna-pro-dummy",
+  "handdouche-cblue-sc-3-incl-filter",
+  "cbluessc-3-vervang-filter",
+  "handdouche-cblue-sc-5-incl-filter",
+  "cbluesc-5-vervang-filter",
+  "handdouche-comfort-incl-filter",
+  "handdouche-comfort-vervang-filter",
+  "handdouche-chroom-wegwerp",
+  "handdouche-wit-wegwerp",
+  "as-wallshower-comp",
+  "as-tube-mf5-excl-cartridge",
+  "as-tube-mf5-vervang-cartridge",
+  "flush-2-0",
+];
+
+/** Nieuwe verzendkosten uit het document van de klant (was € 20,-). */
+export const verzendkosten = "Verzendkosten Nederland en België € 22,50 excl. btw";
 
 export function herschrijfLinks(html: string) {
   return html.replace(/href="(\/[^"#?]*)/g, (m, path: string) => `href="${nieuwAdres(path)}`);

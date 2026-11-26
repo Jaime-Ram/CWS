@@ -115,9 +115,8 @@ for el in body:
     ul = None
 
     if mode == "faq":
-        m = re.match(r"^\d+\.\s*(.+)$", text)
-        if all_bold and m:
-            pending_q = {"q": m.group(1).strip(), "a": []}
+        if all_bold:
+            pending_q = {"q": re.sub(r"^\d+\.\s*", "", text).strip(), "a": []}
             faq.append(pending_q)
         elif pending_q:
             pending_q["a"].append(inner)
@@ -130,7 +129,7 @@ for el in body:
         href = "/contact" if text.lower().startswith("neem") else "/offerte-aanvragen"
         blocks.append(f'<p><a class="cws-cta" href="{href}">{html.escape(text)}</a></p>')
         continue
-    if all_bold and text.lower().startswith("veelgestelde vragen"):
+    if all_bold and re.match(r"^veel ?gestelde vragen", text, re.I):
         mode = "faq"
         faq_title = text
         continue
