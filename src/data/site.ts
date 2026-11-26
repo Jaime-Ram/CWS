@@ -28,6 +28,8 @@ export const site = {
     linkedin:
       "https://www.linkedin.com/in/clean-water-systems-viktoriya-copier-761ab63b0/",
     youtube: "https://www.youtube.com/channel/UCmJ5oT7GAlu6drtkdvx1WRQ",
+    // Nog op te vragen bij de klant; zonder adres wordt het icoon niet getoond.
+    facebook: "" as string,
   },
   stats: [
     { value: 2008, suffix: "", label: "Actief sinds" },
@@ -45,18 +47,22 @@ export const site = {
   ],
 } as const;
 
-/** Hoofdmenu, in dezelfde opbouw als de oude site. */
+/**
+ * Hoofdmenu in de indeling van de klant (nov 2026): blok links onder
+ * Legionellapreventie, blok midden onder Diensten. De pagina
+ * Legionellapreventie zelf hangt aan het menukopje, als aparte link.
+ */
 export const menu = [
   {
     label: "Legionellapreventie",
     href: "/legionellapreventie",
     items: [
-      { label: "Legionellapreventie", href: "/legionellapreventie" },
       { label: "Risico inventarisatie en beheersplan", href: "/risico-inventarisatie-en-beheersplan" },
       { label: "Keerklepcontrole", href: "/keerklepcontrole" },
       { label: "Sediment verwijderen uit boilers", href: "/sediment-verwijderen-uit-boilers" },
-      { label: "Legionella douchekoppen", href: "/legionella-douchekoppen" },
-      { label: "Legionella watermonsters", href: "/legionella-watermonsters" },
+      { label: "Boilers reinigen", href: "/boiler-reiniging" },
+      { label: "Anti-legionella douchekoppen", href: "/legionella-douchekoppen" },
+      { label: "Watermonsters legionella", href: "/legionella-watermonsters" },
     ],
   },
   {
@@ -64,11 +70,10 @@ export const menu = [
     href: "/diensten",
     items: [
       { label: "Reiniging en desinfectie", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
-      { label: "Boiler reiniging", href: "/boiler-reiniging" },
-      { label: "Thermisch desinfecteren", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
-      { label: "Uitvoering beheersmaatregelen", href: "/uitvoering-beheersmaatregelen" },
-      { label: "Aanpassen drinkwaterinstallatie", href: "/aanpassen-drinkwaterinstallatie" },
       { label: "Stinkend drinkwater verhelpen", href: "/stinkend-drinkwater-uit-uw-waterleidingsysteem-verhelpen" },
+      { label: "Aanpassen drinkwaterinstallatie", href: "/aanpassen-drinkwaterinstallatie" },
+      { label: "Uitvoering beheersmaatregelen", href: "/uitvoering-beheersmaatregelen" },
+      { label: "Thermisch desinfecteren", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
       { label: "Koeltoren reinigen en desinfecteren", href: "/koeltoren-reinigen-en-desinfecteren" },
     ],
   },
@@ -78,4 +83,8 @@ export const menu = [
 ] as const;
 
 /** Alle dienst- en infopagina's, voor het zijmenu en de footer. */
-export const serviceLinks = [...menu[0].items, ...menu[1].items];
+export const serviceLinks = [
+  { label: menu[0].label, href: menu[0].href },
+  ...menu[0].items,
+  ...menu[1].items,
+];

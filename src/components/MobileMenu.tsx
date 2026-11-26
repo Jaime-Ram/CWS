@@ -40,16 +40,17 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
     <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}
       className={`mobile-nav-link ${nested ? "mobile-nav-sublink" : ""}`}>{label}</Link>
   );
-  const group = (title: string, items: { href: string; label: string }[]) => {
+  const group = (title: string, href: string, items: { href: string; label: string }[]) => {
     const id = `mobile-${title.toLowerCase()}`;
     const active = expanded === title;
-    return <div className="border-b border-neutral-200">
+    return <div key={title} className="border-b border-neutral-200">
       <button type="button" className="mobile-nav-group" aria-expanded={active} aria-controls={id}
         onClick={() => setExpanded(active ? null : title)}>
         {title}<span aria-hidden="true" className={`mobile-nav-plus ${active ? "rotate-45" : ""}`}>+</span>
       </button>
       <div id={id} className="mobile-nav-accordion" data-open={active} inert={!active}>
         <div className="overflow-hidden"><div className="pb-3">
+          {navLink(href, title, true)}
           {items.map(item => navLink(item.href, item.label, true))}
         </div></div>
       </div>
@@ -68,7 +69,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
     </div>
     <nav aria-label="Mobiele hoofdnavigatie" className="mobile-navigation-scroll">
       {navLink("/", "Home")}
-      {menu.map(m => "items" in m ? group(m.label, [...m.items]) : navLink(m.href, m.label))}
+      {menu.map(m => "items" in m ? group(m.label, m.href, [...m.items]) : navLink(m.href, m.label))}
     </nav>
     <div className="mobile-navigation-contact">
       <PrimaryButton href="/offerte-aanvragen" className="justify-between">Offerte aanvragen</PrimaryButton>

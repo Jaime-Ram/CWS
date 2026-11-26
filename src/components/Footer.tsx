@@ -46,7 +46,7 @@ export default function Footer() {
           {/* Text adapts to its position on the original footer gradient. */}
           <div className="footer-details">
           <div className="grid grid-cols-4 gap-10 pt-40 max-lg:grid-cols-2 max-sm:grid-cols-1 max-lg:pt-10">
-            <FooterColumn title={menu[0].label}>
+            <FooterColumn title={menu[0].label} href={menu[0].href}>
               {menu[0].items.map((l) => (
                 <FooterLink key={l.href} href={l.href}>
                   {l.label}
@@ -54,7 +54,7 @@ export default function Footer() {
               ))}
             </FooterColumn>
 
-            <FooterColumn title={menu[1].label}>
+            <FooterColumn title={menu[1].label} href={menu[1].href}>
               {menu[1].items.map((l) => (
                 <FooterLink key={l.href} href={l.href}>
                   {l.label}
@@ -152,11 +152,19 @@ export default function Footer() {
   );
 }
 
-function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
+function FooterColumn({ title, href, children }: { title: string; href?: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="mb-4 text-[15px] font-semibold text-neutral-800">{title}</h2>
-      <ul className="grid gap-2.5">{children}</ul>
+      <h2 className="mb-3 text-[15px] font-semibold text-neutral-800">
+        {href ? (
+          <Link href={href} className="transition-opacity hover:opacity-70">
+            {title}
+          </Link>
+        ) : (
+          title
+        )}
+      </h2>
+      <ul className="grid gap-1.5">{children}</ul>
     </div>
   );
 }
