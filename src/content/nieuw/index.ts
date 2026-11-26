@@ -1,3 +1,4 @@
+import keerklep from "./keerklepcontrole.json";
 import risico from "./legionella-risicoanalyse-beheersplan.json";
 
 /**
@@ -30,6 +31,48 @@ export type NieuwePagina = {
 };
 
 export const nieuwePaginas: NieuwePagina[] = [
+  {
+    bron: keerklep,
+    oudeSlug: "keerklepcontrole",
+    navName: "Keerklepcontrole",
+    seo: {
+      title: "Keerklepcontrole en terugstroombeveiliging | Clean Water Systems",
+      description:
+        "Keerklepcontrole laten uitvoeren? Clean Water Systems controleert EA- en BA-beveiligingen door heel Nederland. Inclusief rapportage, foto's en advies bij afkeur.",
+    },
+    image: "/images/nieuw/keerklepcontrole-brandslanghaspel.jpg",
+    bewerkingen: [
+      {
+        find: "<h2>Waarom is een periodieke keerklepcontrole belangrijk?</h2>",
+        replace:
+          "<p>Wij verzorgen keerklepcontroles bij bedrijven, zorginstellingen, vastgoedbeheerders en utiliteitsgebouwen door heel Nederland.</p>\n<h2>Waarom is een periodieke keerklepcontrole belangrijk?</h2>",
+        why: "Zin over landelijke dekking bovenaan de pagina, uit het SEO-advies.",
+      },
+      {
+        find: "<h2>Wat controleren wij?</h2>",
+        replace:
+          '<p><img src="/images/nieuw/keerklepcontrole-brandslanghaspel.jpg" alt="Keerklepcontrole bij een brandslanghaspel"></p>\n<h2>Welke keerkleppen en terugstroombeveiligingen controleren wij?</h2>',
+        why: "Kop uit het SEO-advies; foto van de klant met beschrijvende bestandsnaam.",
+      },
+      {
+        find: "<h2>Iedere keerklep zorgvuldig gecontroleerd</h2>",
+        replace: "<h2>Hoe wordt een keerklep gecontroleerd?</h2>",
+        why: "Kop uit het SEO-advies.",
+      },
+      {
+        find: "<h2>Afgekeurde keerklep? Wij zorgen voor een snelle oplossing</h2>",
+        replace:
+          '<p><img src="/images/nieuw/terugstroombeveiliging-drinkwaterinstallatie.jpg" alt="Controle van een terugstroombeveiliging in een drinkwaterinstallatie"></p>\n<h2>Afgekeurde keerklep? Wij verzorgen herstel en vervanging</h2>',
+        why: "Kop uit het SEO-advies; tweede foto van de klant.",
+      },
+    ],
+    gerelateerd: [
+      { label: "Boiler reinigen en desinfecteren", href: "/boiler-reiniging" },
+      { label: "Drinkwaterinstallatie reinigen en desinfecteren", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
+      { label: "Legionellapreventie", href: "/legionellapreventie" },
+      { label: "Watermonstername", href: "/legionella-watermonsters" },
+    ],
+  },
   {
     bron: risico,
     oudeSlug: "risico-inventarisatie-en-beheersplan",
