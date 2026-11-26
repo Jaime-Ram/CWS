@@ -37,6 +37,12 @@ export const fixes: Fix[] = [
     replace: "website.",
     why: "Dubbele punt.",
   },
+  {
+    slug: "cookieverklaring",
+    find: / ?<a href="javascript:void\(0\);" class="cws-cta"> Cookie instellingen <\/a>/,
+    replace: "",
+    why: "Knop zonder werking; staat ook niet in de nieuwe versie van de klant (nov 2026).",
+  },
 ];
 
 /** Correcties op gedeelde blokken (Waar staan wij voor, enz.). */
