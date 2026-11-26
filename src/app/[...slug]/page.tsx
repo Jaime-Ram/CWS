@@ -117,7 +117,7 @@ export default async function Page({ params }: Props) {
                   <h2 className="text-[18px]">Gerelateerde diensten</h2>
                   <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
                     {page.gerelateerd.map((l) => (
-                      <li key={l.href}>
+                      <li key={l.label}>
                         <Link href={l.href} className="text-[15px] font-medium text-primary underline-offset-4 hover:underline">
                           {l.label}
                         </Link>

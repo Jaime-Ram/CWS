@@ -7,6 +7,7 @@ import watermonsters from "./legionella-watermonsters.json";
 import watermonstersOverig from "./watermonsters-koeltorens-overige-installaties.json";
 import reiniging from "./chemische-reiniging-desinfectie-drinkwaterinstallatie.json";
 import stinkend from "./kraanwater-ruikt-naar-rotte-eieren.json";
+import aanpassen from "./drinkwaterinstallatie-aanpassen.json";
 
 /**
  * Nieuwe teksten van de klant (Teksten website.zip, nov 2026). De tekst zelf komt
@@ -43,6 +44,40 @@ export type NieuwePagina = {
 };
 
 export const nieuwePaginas: NieuwePagina[] = [
+  {
+    bron: aanpassen,
+    oudeSlug: "aanpassen-drinkwaterinstallatie",
+    navName: "Aanpassen drinkwaterinstallatie",
+    seo: {
+      title: "Drinkwaterinstallatie aanpassen en herstellen | CWS",
+      description:
+        "Gebreken aan uw drinkwaterinstallatie? Wij verwijderen dode leidingdelen, plaatsen keerkleppen en herstellen technische gebreken. Vraag vrijblijvend een offerte aan.",
+    },
+    image: "/images/nieuw/drinkwaterinstallatie-aanpassen.jpg",
+    bewerkingen: [
+      {
+        find: "Tijdens een risicoanalyse, brononderzoek of keerklepcontrole kunnen",
+        replace: "Tijdens een <a href=\"/legionella-risicoanalyse-beheersplan\">risicoanalyse</a>, brononderzoek of <a href=\"/keerklepcontrole\">keerklepcontrole</a> kunnen",
+        why: "Interne links in de introductie, uit het SEO-advies.",
+      },
+      {
+        find: "Sinds 2008 houden wij ons bezig met legionellapreventie en",
+        replace: "Sinds 2008 houden wij ons bezig met <a href=\"/legionellapreventie\">legionellapreventie</a> en",
+        why: "Interne link naar legionellapreventie, uit het SEO-advies.",
+      },
+      {
+        find: "kan de doorstroming binnen de drinkwaterinstallatie worden verbeterd.</p>",
+        replace: "kan de doorstroming binnen de drinkwaterinstallatie worden verbeterd.</p>\n<p class=\"cws-fotos\"><img src=\"/images/nieuw/dode-leidingdelen-verwijderen.jpg\" alt=\"Dode leiding in een drinkwaterinstallatie, voor het verwijderen\"><img src=\"/images/nieuw/dode-leiding-verwijderd-afgedopt.jpg\" alt=\"Leidingwerk na het verwijderen van een dode leiding\"></p>",
+        why: "Foto's van de klant bij dode leidingdelen, met bestandsnamen uit het SEO-advies.",
+      },
+    ],
+    gerelateerd: [
+      { label: "Waterleidingen reinigen", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
+      { label: "Legionella desinfectie", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
+      { label: "Thermische desinfectie", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
+      { label: "Keerklepcontrole", href: "/keerklepcontrole" },
+    ],
+  },
   {
     bron: stinkend,
     oudeSlug: "stinkend-drinkwater-uit-uw-waterleidingsysteem-verhelpen",

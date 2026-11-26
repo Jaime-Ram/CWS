@@ -12,6 +12,21 @@ const DEFAULT_POSTER = "/images/oud/clean-water-systems-slide.webp";
 /*  Tekst van de oude site: html-blokken in de prose-stijl, video's los        */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Foto's in de tekst via de beeldoptimalisatie van Next: WebP/AVIF in de juiste
+ * maat, en pas laden als ze in beeld komen.
+ */
+const breedtes = [640, 1080, 1920];
+const geoptimaliseerd = (src: string, w: number) => `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=75`;
+
+function optimaliseerFotos(html: string) {
+  return html.replace(/<img([^>]*?)\ssrc="(\/images\/[^"]+)"([^>]*)>/g, (_, voor: string, src: string, na: string) => {
+    const srcset = breedtes.map((w) => `${geoptimaliseerd(src, w)} ${w}w`).join(", ");
+    const rest = `${voor}${na}`.replace(/\s(loading|decoding)="[^"]*"/g, "");
+    return `<img${rest} src="${geoptimaliseerd(src, 1080)}" srcset="${srcset}" sizes="(max-width: 1023px) 100vw, 800px" loading="lazy" decoding="async">`;
+  });
+}
+
 export function ContentBlocks({ blocks, poster }: { blocks: Block[]; poster?: string | null }) {
   return (
     <div className="prose-cws">
@@ -21,7 +36,7 @@ export function ContentBlocks({ blocks, poster }: { blocks: Block[]; poster?: st
             <VideoEmbed videoId={b.id} title={b.title || "Video"} poster={b.poster || poster || DEFAULT_POSTER} />
           </div>
         ) : (
-          <div key={i} dangerouslySetInnerHTML={{ __html: b.html }} />
+          <div key={i} dangerouslySetInnerHTML={{ __html: optimaliseerFotos(b.html) }} />
         ),
       )}
     </div>
