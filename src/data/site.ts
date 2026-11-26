@@ -71,7 +71,7 @@ export const menu = [
     href: "/diensten",
     items: [
       { label: "Reiniging en desinfectie", href: "/chemische-reiniging-desinfectie-drinkwaterinstallatie" },
-      { label: "Stinkend drinkwater verhelpen", href: "/stinkend-drinkwater-uit-uw-waterleidingsysteem-verhelpen" },
+      { label: "Stinkend drinkwater verhelpen", href: "/kraanwater-ruikt-naar-rotte-eieren" },
       { label: "Aanpassen drinkwaterinstallatie", href: "/aanpassen-drinkwaterinstallatie" },
       { label: "Uitvoering beheersmaatregelen", href: "/uitvoering-beheersmaatregelen" },
       { label: "Thermisch desinfecteren", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },

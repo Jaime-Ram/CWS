@@ -19,7 +19,7 @@ import {
 
 export type Block =
   | { type: "html"; html: string }
-  | { type: "youtube"; id: string; title: string };
+  | { type: "youtube"; id: string; title: string; poster?: string };
 
 export type PageKind = "home" | "page" | "landing" | "product" | "form" | "legal" | "reviews";
 
@@ -60,7 +60,12 @@ const relink = (blocks: Block[]) =>
 function metVideos(html: string): Block[] {
   return html
     .split(/<div data-video="([^"]+)"><\/div>/)
-    .map((deel, i): Block => (i % 2 ? { type: "youtube", id: deel, title: "Animatie reiniging en desinfectie" } : { type: "html", html: deel }))
+    .map((deel, i): Block => (i % 2 ? {
+            type: "youtube",
+            id: deel,
+            title: "Animatie reiniging en desinfectie",
+            poster: "/images/nieuw/animatie-reiniging-desinfectie-drinkwatersysteem.jpg",
+          } : { type: "html", html: deel }))
     .filter((b) => b.type === "youtube" || b.html.trim());
 }
 

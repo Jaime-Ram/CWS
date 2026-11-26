@@ -6,6 +6,7 @@ import douchekoppen from "./anti-legionella-douchekoppen-filters.json";
 import watermonsters from "./legionella-watermonsters.json";
 import watermonstersOverig from "./watermonsters-koeltorens-overige-installaties.json";
 import reiniging from "./chemische-reiniging-desinfectie-drinkwaterinstallatie.json";
+import stinkend from "./kraanwater-ruikt-naar-rotte-eieren.json";
 
 /**
  * Nieuwe teksten van de klant (Teksten website.zip, nov 2026). De tekst zelf komt
@@ -42,6 +43,40 @@ export type NieuwePagina = {
 };
 
 export const nieuwePaginas: NieuwePagina[] = [
+  {
+    bron: stinkend,
+    oudeSlug: "stinkend-drinkwater-uit-uw-waterleidingsysteem-verhelpen",
+    navName: "Stinkend drinkwater verhelpen",
+    seo: {
+      title: "Kraanwater ruikt naar rotte eieren? Oorzaak en oplossing",
+      description:
+        "Ruikt uw kraan- of douchewater naar rotte eieren? Ontdek de oorzaak van waterstofsulfide en zwavelbacteriën en lees hoe reiniging en desinfectie helpen.",
+    },
+    image: "/images/nieuw/kraanwater-ruikt-naar-rotte-eieren.jpg",
+    bewerkingen: [
+      {
+        find: "<h2>Klik op de link om onze animatie te bekijken!</h2>\n<p>Reiniging en desinfectie van een drinkwatersysteem</p>",
+        replace: "<p><strong>Bekijk onze animatie: reiniging en desinfectie van een drinkwatersysteem.</strong></p>\n<div data-video=\"3jzL90m1dvs\"></div>",
+        why: "Eerste verwijzing naar de animatie: de animatie zelf staat hier, dus geen link nodig.",
+      },
+      {
+        find: "<h2>Klik op de link om onze animatie te bekijken!</h2>\n<p>Reiniging en desinfectie van een drinkwatersysteem</p>",
+        replace: "<p><strong>Klik op de link om onze animatie te bekijken!</strong><br><a href=\"https://www.youtube.com/watch?v=3jzL90m1dvs\" target=\"_blank\" rel=\"noopener noreferrer\">Reiniging en desinfectie van een drinkwatersysteem</a></p>",
+        alle: true,
+        why: "Latere verwijzingen: link naar de animatie op YouTube (in het document stond er geen adres bij).",
+      },
+      {
+        find: "<h2>Last van een rotte-eierengeur in uw water?</h2>",
+        replace: "<p><strong>Last van een rotte-eierengeur in uw water?</strong></p>",
+        why: "Afsluitende vraag, geen tussenkop.",
+      },
+    ],
+    gerelateerd: [
+      { label: "Drinkwaterleidingen reinigen en desinfecteren", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
+      { label: "Boiler reinigen", href: "/boiler-reiniging" },
+      { label: "Legionella watermonsters", href: "/legionella-watermonsters" },
+    ],
+  },
   {
     bron: reiniging,
     oudeSlug: "reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem",

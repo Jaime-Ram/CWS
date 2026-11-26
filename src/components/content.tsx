@@ -18,7 +18,7 @@ export function ContentBlocks({ blocks, poster }: { blocks: Block[]; poster?: st
       {blocks.map((b, i) =>
         b.type === "youtube" ? (
           <div key={i} className="not-prose my-8">
-            <VideoEmbed videoId={b.id} title={b.title || "Video"} poster={poster || DEFAULT_POSTER} />
+            <VideoEmbed videoId={b.id} title={b.title || "Video"} poster={b.poster || poster || DEFAULT_POSTER} />
           </div>
         ) : (
           <div key={i} dangerouslySetInnerHTML={{ __html: b.html }} />

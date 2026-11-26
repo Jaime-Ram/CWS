@@ -25,6 +25,7 @@ ap.add_argument("slug")
 ap.add_argument("--h3", default="")
 ap.add_argument("--skip", default="")
 ap.add_argument("--img", action="append", default=[])
+ap.add_argument("--faq-start", default="", help="kop waar de vragensectie begint (standaard de eerste 'Veelgestelde vragen')")
 ap.add_argument("--out", default="src/content/nieuw")
 args = ap.parse_args()
 h3s = {s.strip() for s in args.h3.split("|") if s.strip()}
@@ -151,7 +152,7 @@ for el in body:
         href = "/contact" if text.lower().startswith("neem") else "/offerte-aanvragen"
         blocks.append(f'<p><a class="cws-cta" href="{href}">{html.escape(text)}</a></p>')
         continue
-    if all_bold and re.match(r"^veel ?gestelde vragen", text, re.I):
+    if all_bold and (text == args.faq_start if args.faq_start else re.match(r"^veel ?gestelde vragen", text, re.I)):
         mode = "faq"
         faq_title = text
         continue
