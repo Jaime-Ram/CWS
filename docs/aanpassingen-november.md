@@ -11,11 +11,11 @@ onderaan.
 - [x] Menu, footer en zijmenu in de indeling van de klant (blok links, midden, rechts)
 
 ## Stuk 2: homepage
-- [ ] Blauw over de bedrijfsfilm lichter, voorbeelden 10 t/m 50% om uit te kiezen
-- [ ] Knop "Bekijk onze bedrijfsfilm" onder het blauwe vak
-- [ ] Nieuwe tekst "Veilig drinkwater begint bij..." met 12 veelgestelde vragen
-- [ ] Linkblokken (links, midden, rechts) met smallere regelafstand
-- [ ] SEO: titel, description, interne links met zoekwoorden, alt-tekst foto
+- [x] Blauw over de bedrijfsfilm lichter: keuzeknoppen 10 t/m 50% rechtsonder op de testsite (ook via ?lichter=30)
+- [x] Knop "Bekijk onze bedrijfsfilm" onder het blauwe vak (film met geluid in een venster)
+- [x] Nieuwe tekst "Veilig drinkwater begint bij..." met de twee foto's en 12 veelgestelde vragen
+- [x] Linkblokken (links, midden, rechts) met smallere regelafstand
+- [x] SEO: titel, description, H1, interne links op zoekwoorden, bestandsnaam en alt-tekst foto
 
 ## Stuk 3: offerteformulier
 - [ ] Velden: bedrijfsnaam, naam, straat en huisnummer, postcode, plaats, telefoon, e-mail
@@ -45,3 +45,7 @@ onderaan.
 
 ## Vragen voor de klant
 - Wat is het adres van de Facebookpagina?
+- Welk percentage lichter kiest u voor het blauw over de film? (knoppen rechtsonder op de homepage)
+- In het SEO-advies staat als url /veilig-drinkwater/. Wij laten de homepage op het hoofdadres
+  (cleanwatersystems.nl) staan, dat is voor Google het sterkst. Akkoord?
+- De twee foto's bij de tekst zijn klein (ongeveer 500 pixels breed). Zijn er grotere versies?

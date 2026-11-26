@@ -46,7 +46,9 @@ export default function HeroVideo({
         />
       )}
 
-      {/* Donkere laag zodat de tekst leesbaar blijft, maar de beelden zichtbaar */}
+      {/* Donkere laag zodat de tekst leesbaar blijft, maar de beelden zichtbaar.
+          --hero-dim (1 = standaard) maakt het geheel lichter, zie HeroDimPicker. */}
+      <div className="absolute inset-0" style={{ opacity: "var(--hero-dim, 1)" }}>
       <div className="absolute inset-0 bg-neutral-800/35" />
       <div className="absolute inset-0 bg-gradient-to-r from-neutral-800 via-neutral-800/75 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-neutral-800/55 to-transparent" />
@@ -59,6 +61,7 @@ export default function HeroVideo({
             "radial-gradient(60% 45% at 88% 88%, rgba(0,16,53,0.72) 0%, rgba(0,16,53,0.45) 45%, rgba(0,16,53,0) 78%)",
         }}
       />
+      </div>
     </div>
   );
 }

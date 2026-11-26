@@ -1,5 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import Hero from "@/components/Hero";
+import FilmButton from "@/components/FilmButton";
+import HeroDimPicker from "@/components/HeroDimPicker";
 import HeroVideo from "@/components/HeroVideo";
 import GoogleReviews from "@/components/GoogleReviews";
 import Certifications from "@/components/Certifications";
@@ -17,18 +20,20 @@ import {
 } from "@/components/content";
 import { PrimaryButton, SecondaryButton, Section, SectionHead } from "@/components/ui";
 import { home, shared } from "@/content";
+import { homeContent } from "@/content/home";
+import { menu } from "@/data/site";
 import { faqSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: home.title,
-  description: home.description,
+  title: homeContent.seo.title,
+  description: homeContent.seo.description,
   path: "/",
   absolute: true,
 });
 
 /** De oude homepagetekst opgeknipt per h2, zodat elk deel een eigen sectie krijgt. */
 const html = home.blocks.map((b) => (b.type === "html" ? b.html : "")).join("");
-const [introHtml, ...rest] = html.split(/(?=<h2>)/);
+const [, ...rest] = html.split(/(?=<h2>)/);
 const sections = Object.fromEntries(
   rest.map((s) => {
     const title = s.match(/<h2>(.*?)<\/h2>/)?.[1].replace(/<[^>]+>/g, "") ?? "";
@@ -36,29 +41,25 @@ const sections = Object.fromEntries(
   }),
 );
 const strip = (s: string) => s.replace(/<[^>]+>/g, "").trim();
-const intro = [...introHtml.matchAll(/<h3>(.*?)<\/h3>/g)].map((m) => strip(m[1]));
 const items = (body: string) => [...body.matchAll(/<li>(.*?)<\/li>/g)].map((m) => m[1]);
 const lead = (body: string) => strip(body.match(/<p>(.*?)<\/p>/)?.[1] ?? "");
 
-const faqs = (() => {
-  const body = sections["Veelgestelde vragen"]?.body ?? "";
-  const ps = [...body.matchAll(/<p>(.*?)<\/p>/g)].map((m) => strip(m[1]));
-  const out: { q: string; a: string }[] = [];
-  for (let i = 0; i + 1 < ps.length; i += 2) out.push({ q: ps[i], a: ps[i + 1] });
-  return out;
-})();
+const faqs = homeContent.faq;
+/** Op de testsite kan de klant de lichtheid van het blauw over de film kiezen. */
+const preview = process.env.VERCEL_ENV === "preview" || process.env.NODE_ENV === "development";
 
 const projects = [...(sections["Projecten"]?.body ?? "").matchAll(/<a href="([^"]+)">(.*?)<\/a>/g)].map((m) => ({
   href: m[1],
   title: strip(m[2]).replace(/\.$/, ""),
 }));
 
+const FILM = "iE9gWUet-lM";
+
 function Prose({ body }: { body: string }) {
   return <div className="prose-cws" dangerouslySetInnerHTML={{ __html: body }} />;
 }
 
 export default function HomePage() {
-  const diensten = sections["Onze diensten"];
   const voorWie = sections["Voor wie werken wij?"];
   const verwachten = sections["Wat u van ons mag verwachten?"];
   const aanpak = sections["Wat te doen bij legionellarisico of overschrijding?"];
@@ -68,8 +69,8 @@ export default function HomePage() {
     <>
       <Hero
         eyebrow="Adviesbureau voor waterinstallaties sinds 2008"
-        title={home.h1}
-        text={intro[0]}
+        title={homeContent.h1}
+        text={homeContent.seo.description}
         actions={
           <>
             <PrimaryButton href="/offerte-aanvragen">Offerte aanvragen</PrimaryButton>
@@ -79,62 +80,97 @@ export default function HomePage() {
         footnote={<Certifications scale={1.1} />}
         background={
           <HeroVideo
-            videoId="iE9gWUet-lM"
+            videoId={FILM}
             poster="/images/oud/clean-water-systems-slide.webp"
             posterAlt="Clean Water Systems aan het werk aan een drinkwaterinstallatie"
           />
         }
       />
 
-      {/* Intro en uitgelichte diensten */}
+      <div className="container-default pt-8 max-md:pt-6">
+        <FilmButton videoId={FILM} label="Bekijk onze bedrijfsfilm" />
+      </div>
+
+      {/* Tekst van de klant met de twee foto's */}
       <Section>
-        <div className="grid grid-cols-[1.3fr_1fr] gap-14 max-lg:grid-cols-1 max-lg:gap-6">
-          <p className="text-[26px] font-semibold leading-[1.35em] text-neutral-800 max-md:text-[20px]">
-            {intro.slice(1, 3).join(" ")}
-          </p>
-          <div className="flex flex-col items-start justify-end gap-5">
-            <p className="leading-[1.65em]">{intro[3]}</p>
-            <SecondaryButton href="/contact">Neem contact op</SecondaryButton>
+        <div className="grid grid-cols-[1fr_1.15fr] items-start gap-14 max-lg:grid-cols-1 max-lg:gap-10">
+          <div className="grid grid-cols-2 gap-4 lg:sticky lg:top-8">
+            {homeContent.photos.map((p, i) => (
+              <div
+                key={p.src}
+                className={`relative aspect-[4/5] overflow-hidden rounded-[18px] ${i === 1 ? "mt-12 max-sm:mt-6" : ""}`}
+              >
+                <Image src={p.src} alt={p.alt} fill sizes="(max-width: 1023px) 50vw, 22vw" className="object-cover" />
+              </div>
+            ))}
+          </div>
+          <div>
+          <div className="prose-cws">
+            {homeContent.intro.map((p) => (
+              <p key={p} dangerouslySetInnerHTML={{ __html: p }} />
+            ))}
+            <h2>{homeContent.supportTitle}</h2>
+            {homeContent.support.map((p) => (
+              <p key={p} dangerouslySetInnerHTML={{ __html: p }} />
+            ))}
+            <p>
+              <strong>{homeContent.closing}</strong>
+            </p>
+          </div>
+          <PrimaryButton href="/offerte-aanvragen" className="mt-8">
+            Vraag vrijblijvend een offerte aan
+          </PrimaryButton>
           </div>
         </div>
-        <div className="mt-14 grid grid-cols-4 gap-5 max-lg:grid-cols-2 max-sm:grid-cols-1">
-          {shared.homeServices.map((c) => (
+      </Section>
+
+      {/* Linkblokken in de indeling van de klant: links, midden, rechts */}
+      <Section className="pt-0">
+        <div className="grid grid-cols-[1fr_1fr_0.8fr] gap-5 max-lg:grid-cols-2 max-sm:grid-cols-1">
+          {menu
+            .filter((m) => "items" in m)
+            .map((m) => (
+              <nav key={m.href} aria-label={m.label} className="card p-7 max-sm:p-6">
+                <h2 className="text-[22px]">
+                  <Link href={m.href} className="transition-colors hover:text-primary">
+                    {m.label}
+                  </Link>
+                </h2>
+                <ul className="mt-4 grid">
+                  {"items" in m &&
+                    m.items.map((l) => (
+                      <li key={l.href}>
+                        <Link
+                          href={l.href}
+                          className="group flex items-center justify-between gap-3 border-b border-neutral-200 py-2 text-[16px] font-medium text-neutral-800 transition-colors hover:text-primary"
+                        >
+                          {l.label}
+                          <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </nav>
+            ))}
+          <div className="card flex flex-col items-start p-7 max-sm:p-6">
+            <h2 className="text-[22px]">Veelgestelde vragen</h2>
+            <p className="mt-3 text-[15px] leading-[1.6em]">
+              Antwoorden op de meest gestelde vragen over legionellapreventie en drinkwaterinstallaties.
+            </p>
+            <SecondaryButton href="/veelgestelde-vragen" className="mt-auto">
+              Bekijk alle vragen
+            </SecondaryButton>
+          </div>
+        </div>
+      </Section>
+
+      <Section className="pt-0">
+        <div className="grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-sm:grid-cols-1">
+          {[...shared.homeServices, ...shared.homeProducts].map((c) => (
             <ImageCard key={c.title} card={c} cta="Meer info" />
           ))}
         </div>
       </Section>
-
-      {/* Onze diensten + producten */}
-      {diensten && (
-        <Section className="pt-0">
-          <div className="grid grid-cols-[1fr_1.2fr] gap-14 max-lg:grid-cols-1 max-lg:gap-10">
-            <div>
-              <SectionHead title={diensten.title} text={lead(diensten.body)} />
-              <ul className="mt-8 grid gap-2">
-                {items(diensten.body).map((li) => {
-                  const m = li.match(/<a href="([^"]+)">(.*?)<\/a>/);
-                  return m ? (
-                    <li key={m[1]}>
-                      <Link
-                        href={m[1]}
-                        className="group flex items-center justify-between gap-4 border-b border-neutral-200 py-3 text-[17px] font-medium text-neutral-800 transition-colors hover:text-primary"
-                      >
-                        {strip(m[2])}
-                        <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
-                      </Link>
-                    </li>
-                  ) : null;
-                })}
-              </ul>
-            </div>
-            <div className="grid grid-cols-2 content-start gap-5 max-sm:grid-cols-1">
-              {shared.homeProducts.map((c) => (
-                <ImageCard key={c.title} card={c} cta="Meer info" />
-              ))}
-            </div>
-          </div>
-        </Section>
-      )}
 
       {/* Voor wie + wat u mag verwachten */}
       <Section className="pt-0">
@@ -194,11 +230,14 @@ export default function HomePage() {
       {faqs.length > 0 && (
         <Section className="pt-0">
           <SectionHead
-            title="Veelgestelde vragen"
+            title={homeContent.faqTitle}
             cta={<SecondaryButton href="/veelgestelde-vragen">Alle vragen</SecondaryButton>}
           />
           <div className="mt-12">
             <NumberedAccordion items={faqs} />
+          </div>
+          <div className="mt-10">
+            <PrimaryButton href="/offerte-aanvragen">Vraag vrijblijvend een offerte aan</PrimaryButton>
           </div>
         </Section>
       )}
@@ -213,6 +252,7 @@ export default function HomePage() {
       />
 
       {faqs.length > 0 && <JsonLd data={faqSchema(faqs)} />}
+      {preview && <HeroDimPicker />}
     </>
   );
 }
