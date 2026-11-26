@@ -74,9 +74,17 @@ pending_q = None
 for el in body:
     tag = el.tag.replace(W, "")
     if tag == "tbl":
+        rows = [[plain(tc) for tc in tr.iter(W + "tc")] for tr in el.iter(W + "tr")]
+        rows = [r for r in rows if any(r)]
         if mode == "seo":
-            for tr in el.iter(W + "tr"):
-                seo.append(" | ".join(plain(tc) for tc in tr.iter(W + "tc")))
+            seo.extend(" | ".join(r) for r in rows)
+        elif rows:
+            ul = None
+            head = "".join(f"<th>{html.escape(c, quote=False)}</th>" for c in rows[0])
+            body_rows = "".join(
+                "<tr>" + "".join(f"<td>{html.escape(c, quote=False)}</td>" for c in r) + "</tr>" for r in rows[1:]
+            )
+            blocks.append(f"<table><thead><tr>{head}</tr></thead><tbody>{body_rows}</tbody></table>")
         continue
     if tag != "p":
         continue

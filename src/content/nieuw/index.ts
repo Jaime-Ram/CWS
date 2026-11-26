@@ -3,6 +3,7 @@ import risico from "./legionella-risicoanalyse-beheersplan.json";
 import sediment from "./sediment-verwijderen-uit-boilers.json";
 import boiler from "./boilerreiniging.json";
 import douchekoppen from "./anti-legionella-douchekoppen-filters.json";
+import watermonsters from "./legionella-watermonsters.json";
 
 /**
  * Nieuwe teksten van de klant (Teksten website.zip, nov 2026). De tekst zelf komt
@@ -37,6 +38,31 @@ export type NieuwePagina = {
 };
 
 export const nieuwePaginas: NieuwePagina[] = [
+  {
+    bron: watermonsters,
+    oudeSlug: "legionella-watermonsters",
+    navName: "Watermonsters legionella",
+    h1: "Legionella watermonsters laten nemen en onderzoeken",
+    seo: {
+      title: "Legionella watermonsters | Wateronderzoek en analyse",
+      description:
+        "Legionella watermonsters laten nemen en onderzoeken? Wij verzorgen de monstername, laboratoriumanalyse en ondersteuning bij normoverschrijdingen.",
+    },
+    image: "/images/nieuw/legionella-watermonster-laboratoriumonderzoek.jpg",
+    bewerkingen: [
+      {
+        find: "<p>Legionella watermonsters laten onderzoeken</p>",
+        replace: "<h2>Legionella watermonsters laten onderzoeken</h2>",
+        why: "Tussenkop die in het document als gewone tekst stond; het SEO-advies noemt hem als H2.",
+      },
+    ],
+    gerelateerd: [
+      { label: "Legionella risicoanalyse en beheersplan", href: "/legionella-risicoanalyse-beheersplan" },
+      { label: "Uitvoering legionellabeheersplan", href: "/uitvoering-beheersmaatregelen" },
+      { label: "Thermische desinfectie van drinkwaterleidingen", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
+      { label: "Waterleiding reinigen en desinfecteren", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
+    ],
+  },
   {
     bron: douchekoppen,
     oudeSlug: "legionella-douchekoppen",
