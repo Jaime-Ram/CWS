@@ -3,6 +3,7 @@ import { Inter_Tight } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import OfferteBron from "@/components/OfferteBron";
 import { site } from "@/data/site";
 import { organizationSchema } from "@/lib/seo";
 
@@ -61,6 +62,7 @@ export default function RootLayout({
         </a>
         <main id="main">{children}</main>
         <Footer />
+        <OfferteBron />
         <JsonLd data={organizationSchema} />
         <JsonLd
           data={{

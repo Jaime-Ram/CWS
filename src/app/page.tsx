@@ -67,6 +67,7 @@ export default function HomePage() {
 
   return (
     <>
+      <div hidden data-offerte-pagina="Home" />
       <Hero
         eyebrow="Adviesbureau voor waterinstallaties sinds 2008"
         title={homeContent.h1}

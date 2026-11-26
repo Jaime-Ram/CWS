@@ -19,13 +19,21 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Bedankt voor uw bericht." });
   }
 
-  const naam = (body.naam ?? "").trim();
-  const email = (body.email ?? "").trim();
-  const bericht = (body.bericht ?? "").trim();
+  const field = (key: string) => (body[key] ?? "").toString().trim();
+  const offerte = body.variant === "offerte";
+  const naam = field("naam");
+  const email = field("email");
 
-  if (!naam || !email || !bericht) {
+  const required = offerte
+    ? ["naam", "straat", "huisnummer", "postcode", "plaats", "telefoon", "email"]
+    : ["naam", "email", "bericht"];
+  if (required.some((key) => !field(key))) {
     return NextResponse.json(
-      { error: "Vul uw naam, e-mailadres en vraag in." },
+      {
+        error: offerte
+          ? "Vul uw naam, adres, telefoonnummer en e-mailadres in."
+          : "Vul uw naam, e-mailadres en vraag in.",
+      },
       { status: 400 },
     );
   }
@@ -50,15 +58,32 @@ export async function POST(request: Request) {
     );
   }
 
-  const lines = [
-    `Naam: ${naam}`,
-    `Organisatie: ${body.organisatie || "-"}`,
-    `E-mail: ${email}`,
-    `Telefoon: ${body.telefoon || "-"}`,
-    `Onderwerp: ${body.onderwerp || "-"}`,
-    "",
-    bericht,
-  ];
+  // Zelfde volgorde en opmaak als het voorbeeld van de klant.
+  const rows: [string, string][] = offerte
+    ? [
+        ["Pagina naam", field("pagina")],
+        ["Naam", naam],
+        ["Bedrijfsnaam", field("bedrijfsnaam")],
+        ["Email", email],
+        ["Telefoon", field("telefoon")],
+        ["Postcode", field("postcode")],
+        ["Plaats", field("plaats")],
+        ["Straat", field("straat")],
+        ["Huisnummer", field("huisnummer")],
+        ["Offerte kenmerken", field("kenmerk")],
+        ["Toelichting", field("bericht")],
+      ]
+    : [
+        ["Naam", naam],
+        ["Bedrijfsnaam", field("bedrijfsnaam")],
+        ["Email", email],
+        ["Telefoon", field("telefoon")],
+        ["Onderwerp", field("onderwerp")],
+        ["Bericht", field("bericht")],
+      ];
+  const subject = offerte
+    ? `Offerte aanvraag: ${field("kenmerk") || field("pagina") || "website"} (${naam})`
+    : `Website-aanvraag: ${field("onderwerp") || "Contact"} (${naam})`;
 
   // Token voor de eigen Microsoft 365-omgeving (app-registratie met Mail.Send).
   const tokenRes = await fetch(`https://login.microsoftonline.com/${tenant}/oauth2/v2.0/token`, {
@@ -79,8 +104,8 @@ export async function POST(request: Request) {
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
         body: JSON.stringify({
           message: {
-            subject: `Website-aanvraag: ${body.onderwerp || "Contact"} (${naam})`,
-            body: { contentType: "Text", content: lines.join("\n") },
+            subject,
+            body: { contentType: "HTML", content: mailHtml(rows) },
             toRecipients: [{ emailAddress: { address: site.email } }],
             replyTo: [{ emailAddress: { address: email, name: naam } }],
           },
@@ -99,4 +124,24 @@ export async function POST(request: Request) {
   return NextResponse.json({
     message: "Bedankt. Wij nemen binnen één werkdag contact met u op.",
   });
+}
+
+const escape = (value: string) =>
+  value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+/** Mail in de opmaak van het voorbeeld van de klant: blauwe kop, tabel, afsluitregel. */
+function mailHtml(rows: [string, string][]) {
+  const body = rows
+    .map(
+      ([label, value]) =>
+        `<tr><td style="padding:2px 24px 2px 0;color:#0b4f9c;font-weight:bold;vertical-align:top;white-space:nowrap">${escape(label)}:</td>` +
+        `<td style="padding:2px 0;color:#222">${escape(value || "-").replace(/\n/g, "<br>")}</td></tr>`,
+    )
+    .join("");
+  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;max-width:600px;margin:0 auto">
+<div style="background:#0b4f9c;color:#fff;font-size:22px;text-align:center;padding:20px">De volgende gegevens zijn ingevuld!</div>
+<p style="text-align:center;padding:24px 0;margin:0;border-bottom:1px solid #eee">Hieronder vindt u een overzicht van de verstuurde gegevens.</p>
+<table style="margin:24px auto;border-collapse:collapse">${body}</table>
+<p style="text-align:center;padding:20px 0;margin:0;border-top:1px solid #eee;border-bottom:1px solid #eee">Neem zo spoedig mogelijk contact op</p>
+</div>`;
 }

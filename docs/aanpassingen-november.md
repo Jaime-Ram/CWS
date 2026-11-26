@@ -18,9 +18,10 @@ onderaan.
 - [x] SEO: titel, description, H1, interne links op zoekwoorden, bestandsnaam en alt-tekst foto
 
 ## Stuk 3: offerteformulier
-- [ ] Velden: bedrijfsnaam, naam, straat en huisnummer, postcode, plaats, telefoon, e-mail
-- [ ] Paginanaam (en bij douchekoppen naam en artikelnummer) automatisch in de aanvraag
-- [ ] Mail binnen in de opmaak van het voorbeeld ("De volgende gegevens zijn ingevuld")
+- [x] Velden: bedrijfsnaam, naam, straat en huisnummer, postcode, plaats, telefoon, e-mail, plus vrije toelichting
+- [x] Paginanaam (en bij douchekoppen naam en artikelnummer) automatisch in de aanvraag, vanaf elke offerteknop
+- [x] Mail binnen in de opmaak van het voorbeeld ("De volgende gegevens zijn ingevuld")
+- [x] Kop "Waar kunnen wij u mee helpen?" boven het formulier
 - [ ] Koppeling Microsoft 365 (wacht op tenant ID, client ID en geheim)
 
 ## Stuk 4 t/m 16: dienstpagina's, nieuwe tekst, foto's en SEO per pagina

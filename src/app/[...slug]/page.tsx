@@ -74,9 +74,16 @@ export default async function Page({ params }: Props) {
   if (!page) notFound();
 
   const href = `/${page.slug}`;
+  const kenmerk =
+    page.kind === "product"
+      ? [page.h1, page.product?.articleNumber && `artikelnummer ${page.product.articleNumber}`]
+          .filter(Boolean)
+          .join(", ")
+      : shortName(page);
 
   return (
     <>
+      <div hidden data-offerte-pagina={page.kind === "product" ? page.h1 : shortName(page)} data-offerte-kenmerk={kenmerk} />
       <HeroSmall
         title={page.h1}
         text={page.description}
@@ -268,7 +275,13 @@ function FormBody({ page }: { page: ContentPage }) {
         )}
       </div>
       <div className="card p-8 max-sm:p-5">
-        <ContactForm defaultSubject={subjectFor[page.slug]} />
+        {page.slug === "offerte-aanvragen" && (
+          <h2 className="mb-6 text-[26px]">Waar kunnen wij u mee helpen?</h2>
+        )}
+        <ContactForm
+          defaultSubject={subjectFor[page.slug]}
+          variant={page.slug === "offerte-aanvragen" ? "offerte" : "contact"}
+        />
       </div>
     </div>
   );
