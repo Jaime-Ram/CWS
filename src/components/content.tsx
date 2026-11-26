@@ -106,7 +106,7 @@ export function SideNav({ current }: { current?: string }) {
 /* -------------------------------------------------------------------------- */
 
 const standingForLinks: Record<string, string> = {
-  "Risico inventarisatie": "/risico-inventarisatie-en-beheersplan",
+  "Risico inventarisatie": "/legionella-risicoanalyse-beheersplan",
   "Desinfectie waterleidingsystemen": "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem",
   "Keerklep controle": "/keerklepcontrole",
 };

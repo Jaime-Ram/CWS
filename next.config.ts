@@ -1,11 +1,12 @@
 import type { NextConfig } from "next";
 import oldSite from "./src/content/redirects.json";
+import { nieuwAdres, verhuisd } from "./src/content/nieuw";
 
 /** Oude cleanwatersystems.nl-adressen (.html en /sitemap/lp/...) naar dezelfde pagina zonder .html. */
 const escape = (path: string) => path.replace(/[()[\]{}*+?:!]/g, (c) => `\\${c}`);
 const legacy = Object.entries(oldSite as Record<string, string>)
   .filter(([from, to]) => from !== to && !from.includes("%") && !from.includes(" "))
-  .map(([from, to]) => [escape(from), to] as const);
+  .map(([from, to]) => [escape(from), nieuwAdres(to)] as const);
 
 /** Adressen van de tussenversie (okt 2026) naar de best passende oude pagina. */
 const interim: [string, string][] = [
@@ -46,7 +47,9 @@ const nextConfig: NextConfig = {
   compress: true,
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
-    return [...legacy, ...interim].map(([source, destination]) => ({ source, destination, permanent: true }));
+    return [...legacy, ...interim.map(([from, to]) => [from, nieuwAdres(to)] as const), ...Object.entries(verhuisd)].map(
+      ([source, destination]) => ({ source, destination, permanent: true }),
+    );
   },
 };
 

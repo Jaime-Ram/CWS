@@ -1,6 +1,7 @@
 import pagesJson from "./pages.json";
 import sharedJson from "./shared.json";
 import { applyFixes, fixShared } from "./fixes";
+import { herschrijfLinks, nieuwAdres, nieuwePaginas, pasToe } from "./nieuw";
 
 /**
  * Inhoud van de oude cleanwatersystems.nl, één op één overgenomen uit het
@@ -32,14 +33,42 @@ export type ContentPage = {
   image: string | null;
   product: Product | null;
   blocks: Block[];
+  /** Alleen bij nieuwe teksten van de klant. */
+  faqTitle?: string | null;
+  faq?: { q: string; a: string }[];
+  gerelateerd?: { label: string; href: string }[];
 };
 
 export type Card = { title: string; text: string; image: string | null; href: string | null };
 
-export const pages = applyFixes(pagesJson as ContentPage[]);
+/** Nieuwe teksten van de klant vervangen de oude pagina op dezelfde plek. */
+const vervangen = new Map(nieuwePaginas.map((p) => [p.oudeSlug, p]));
+
+const relink = (blocks: Block[]) =>
+  blocks.map((b) => (b.type === "html" ? { ...b, html: herschrijfLinks(b.html) } : b));
+
+export const pages: ContentPage[] = applyFixes(pagesJson as ContentPage[]).map((oud) => {
+  const nieuw = vervangen.get(oud.slug);
+  if (!nieuw) return { ...oud, blocks: relink(oud.blocks) };
+  return {
+    oldPath: oud.oldPath,
+    slug: nieuw.bron.slug,
+    kind: "page",
+    title: nieuw.seo.title,
+    description: nieuw.seo.description,
+    h1: nieuw.bron.h1,
+    navName: nieuw.navName,
+    image: nieuw.image ?? oud.image,
+    product: null,
+    blocks: [{ type: "html", html: herschrijfLinks(pasToe(nieuw)) }],
+    faqTitle: nieuw.bron.faqTitle,
+    faq: nieuw.bron.faq,
+    gerelateerd: nieuw.gerelateerd?.map((l) => ({ ...l, href: nieuwAdres(l.href) })),
+  };
+});
 
 const fixBlocks = (blocks: Block[]) =>
-  blocks.map((b) => (b.type === "html" ? { ...b, html: fixShared(b.html) } : b));
+  relink(blocks.map((b) => (b.type === "html" ? { ...b, html: fixShared(b.html) } : b)));
 
 const sharedRaw = sharedJson as {
   reviews: { name: string; date: string; rating: number; text: string }[];
@@ -54,10 +83,15 @@ const sharedRaw = sharedJson as {
   homeProducts: Card[];
 };
 
+const relinkCards = (cards: Card[]) => cards.map((c) => (c.href ? { ...c, href: nieuwAdres(c.href) } : c));
+
 export const shared = {
   ...sharedRaw,
   standingFor: { ...sharedRaw.standingFor, blocks: fixBlocks(sharedRaw.standingFor.blocks) },
   reasonsWhy: fixBlocks(sharedRaw.reasonsWhy),
+  services: { ...sharedRaw.services, cards: relinkCards(sharedRaw.services.cards) },
+  homeServices: relinkCards(sharedRaw.homeServices),
+  homeProducts: relinkCards(sharedRaw.homeProducts),
 };
 
 const bySlug = new Map(pages.map((p) => [p.slug, p]));

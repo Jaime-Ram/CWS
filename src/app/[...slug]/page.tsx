@@ -6,6 +6,7 @@ import Breadcrumbs, { type Crumb } from "@/components/Breadcrumbs";
 import ContactForm from "@/components/ContactForm";
 import CtaSection from "@/components/CtaSection";
 import JsonLd from "@/components/JsonLd";
+import { NumberedAccordion } from "@/components/Tabs";
 import {
   ContentBlocks,
   ImageCard,
@@ -34,7 +35,7 @@ import {
   type ContentPage,
 } from "@/content";
 import { site } from "@/data/site";
-import { pageMetadata, serviceSchema } from "@/lib/seo";
+import { faqSchema, pageMetadata, serviceSchema } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -111,11 +112,38 @@ export default async function Page({ params }: Props) {
           <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-14 max-lg:grid-cols-1 max-lg:gap-10">
             <article className="min-w-0">
               <ContentBlocks blocks={page.blocks} poster={page.image} />
+              {page.gerelateerd && page.gerelateerd.length > 0 && (
+                <nav aria-label="Gerelateerde diensten" className="card mt-10 p-6">
+                  <h2 className="text-[18px]">Gerelateerde diensten</h2>
+                  <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                    {page.gerelateerd.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="text-[15px] font-medium text-primary underline-offset-4 hover:underline">
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
             </article>
             <SideNav current={href} />
           </div>
         )}
       </Section>
+
+      {page.faq && page.faq.length > 0 && (
+        <Section className="pt-0">
+          <SectionHead title={page.faqTitle ?? "Veelgestelde vragen"} />
+          <div className="mt-12">
+            <NumberedAccordion items={page.faq} />
+          </div>
+          <div className="mt-10">
+            <PrimaryButton href="/offerte-aanvragen">Vraag vrijblijvend een offerte aan</PrimaryButton>
+          </div>
+          <JsonLd data={faqSchema(page.faq)} />
+        </Section>
+      )}
 
       {page.slug === "legionella-douchekoppen" && <ProductGrid />}
       <RelatedLanding page={page} />

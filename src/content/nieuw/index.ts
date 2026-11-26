@@ -1,0 +1,97 @@
+import risico from "./legionella-risicoanalyse-beheersplan.json";
+
+/**
+ * Nieuwe teksten van de klant (Teksten website.zip, nov 2026). De tekst zelf komt
+ * letterlijk uit hun document (scripts/docx-naar-pagina.py). Wat wij daarop
+ * aanpassen volgt uit het SEO-advies in datzelfde document en staat per pagina
+ * bij `bewerkingen`, met de reden erbij, zodat het herleidbaar blijft.
+ */
+
+type Bron = {
+  slug: string;
+  h1: string;
+  html: string;
+  faqTitle: string | null;
+  faq: { q: string; a: string }[];
+};
+
+type Bewerking = { find: string; replace: string; why: string };
+
+export type NieuwePagina = {
+  bron: Bron;
+  /** Adres van de pagina op de oude site; verwijst voortaan door. */
+  oudeSlug: string;
+  navName: string;
+  seo: { title: string; description: string };
+  image?: string;
+  bewerkingen?: Bewerking[];
+  /** Interne links uit het SEO-advies, met beschrijvende linkteksten. */
+  gerelateerd?: { label: string; href: string }[];
+};
+
+export const nieuwePaginas: NieuwePagina[] = [
+  {
+    bron: risico,
+    oudeSlug: "risico-inventarisatie-en-beheersplan",
+    navName: "Risico inventarisatie en beheersplan",
+    seo: {
+      title: "Legionella risicoanalyse en beheersplan | BRL 6010",
+      description:
+        "Een legionella risicoanalyse en beheersplan voor uw drinkwaterinstallatie. Inzicht in risico's, concrete maatregelen en deskundige begeleiding volgens BRL 6010.",
+    },
+    image: "/images/nieuw/legionella-risicoanalyse-drinkwaterinstallatie.jpeg",
+    bewerkingen: [
+      {
+        find: "<h2>Wat wij tijdens de analyse beoordelen</h2>",
+        replace: "<h2>Wat wordt gecontroleerd tijdens een risicoanalyse?</h2>",
+        why: "Kop uit het SEO-advies.",
+      },
+      {
+        find: "<h2>Voor wie is een risicoanalyse verplicht?</h2>",
+        replace: "<h2>Wanneer is een legionella risicoanalyse verplicht?</h2>",
+        why: "Kop uit het SEO-advies.",
+      },
+      {
+        find: "<h2>Zo werkt het bij ons</h2>",
+        replace: "<h2>Hoe wordt een legionella beheersplan opgesteld?</h2>",
+        why: "Kop uit het SEO-advies.",
+      },
+      {
+        find: '<p><a class="cws-cta" href="/offerte-aanvragen">Vraag een vrijblijvende offerte aan</a></p>\n<p><img',
+        replace:
+          '<p>Een professionele legionella risicoanalyse geeft inzicht in de risico\'s binnen uw collectieve drinkwaterinstallatie. Door de installatie systematisch te onderzoeken, kunnen omstandigheden die legionellagroei bevorderen tijdig worden vastgesteld. Op basis van de bevindingen wordt een praktisch legionella beheersplan opgesteld, met concrete maatregelen om de drinkwaterveiligheid te verbeteren en te waarborgen.</p>\n<p><a class="cws-cta" href="/offerte-aanvragen">Vraag een vrijblijvende offerte aan</a></p>\n<p><img',
+        why: "Aanvullende alinea na de introductie, uit het SEO-advies.",
+      },
+    ],
+    gerelateerd: [
+      { label: "Legionellapreventie", href: "/legionellapreventie" },
+      { label: "Legionella watermonsters", href: "/legionella-watermonsters" },
+      { label: "Waterleiding reinigen en desinfecteren", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
+      { label: "Boiler reinigen", href: "/boiler-reiniging" },
+      { label: "Keerklepcontrole en terugstroombeveiliging", href: "/keerklepcontrole" },
+    ],
+  },
+];
+
+/** Oude adressen die naar een nieuw adres zijn verhuisd (voor redirects en links). */
+export const verhuisd: Record<string, string> = Object.fromEntries(
+  nieuwePaginas.filter((p) => p.oudeSlug !== p.bron.slug).map((p) => [`/${p.oudeSlug}`, `/${p.bron.slug}`]),
+);
+
+/** Zet links naar verhuisde pagina's om naar het nieuwe adres. */
+export function nieuwAdres(href: string) {
+  return verhuisd[href] ?? href;
+}
+
+export function herschrijfLinks(html: string) {
+  return html.replace(/href="(\/[^"#?]*)/g, (m, path: string) => `href="${nieuwAdres(path)}`);
+}
+
+export function pasToe(p: NieuwePagina) {
+  let html = p.bron.html;
+  for (const b of p.bewerkingen ?? []) {
+    if (!html.includes(b.find)) throw new Error(`Bewerking niet gevonden op ${p.bron.slug}: ${b.find.slice(0, 60)}`);
+    html = html.replace(b.find, b.replace);
+  }
+  return html;
+}

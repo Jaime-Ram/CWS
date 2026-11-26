@@ -57,7 +57,7 @@ export const menu = [
     label: "Legionellapreventie",
     href: "/legionellapreventie",
     items: [
-      { label: "Risico inventarisatie en beheersplan", href: "/risico-inventarisatie-en-beheersplan" },
+      { label: "Risico inventarisatie en beheersplan", href: "/legionella-risicoanalyse-beheersplan" },
       { label: "Keerklepcontrole", href: "/keerklepcontrole" },
       { label: "Sediment verwijderen uit boilers", href: "/sediment-verwijderen-uit-boilers" },
       { label: "Boilers reinigen", href: "/boiler-reiniging" },
