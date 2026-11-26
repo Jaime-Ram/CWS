@@ -74,6 +74,7 @@ export const menu = [
       { label: "Stinkend drinkwater verhelpen", href: "/kraanwater-ruikt-naar-rotte-eieren" },
       { label: "Aanpassen drinkwaterinstallatie", href: "/drinkwaterinstallatie-aanpassen" },
       { label: "Uitvoering beheersmaatregelen", href: "/legionellabeheersplan-uitvoeren" },
+      { label: "Spoedhulp bij uitbraak", href: "/legionella-overschrijding" },
       { label: "Thermisch desinfecteren", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
       { label: "Koeltoren reinigen en desinfecteren", href: "/koeltoren-reinigen-en-desinfecteren" },
     ],

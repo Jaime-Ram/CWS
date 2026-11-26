@@ -9,6 +9,7 @@ import reiniging from "./chemische-reiniging-desinfectie-drinkwaterinstallatie.j
 import stinkend from "./kraanwater-ruikt-naar-rotte-eieren.json";
 import aanpassen from "./drinkwaterinstallatie-aanpassen.json";
 import beheer from "./legionellabeheersplan-uitvoeren.json";
+import spoed from "./legionella-overschrijding.json";
 
 /**
  * Nieuwe teksten van de klant (Teksten website.zip, nov 2026). De tekst zelf komt
@@ -45,6 +46,30 @@ export type NieuwePagina = {
 };
 
 export const nieuwePaginas: NieuwePagina[] = [
+  {
+    bron: spoed,
+    navName: "Spoedhulp bij uitbraak",
+    seo: {
+      title: "Legionella-overschrijding? Snel hulp en desinfectie",
+      description:
+        "Legionella-overschrijding in uw drinkwaterinstallatie? Wij helpen bij brononderzoek, monstername, reiniging en desinfectie. Indien mogelijk binnen 24 uur.",
+    },
+    image: "/images/nieuw/legionella-watermonster-laboratoriumonderzoek.jpg",
+    bewerkingen: [
+      {
+        find: "<h2>Legionella-overschrijding? Neem direct contact op</h2>",
+        replace: "<p><strong>Legionella-overschrijding? Neem direct contact op</strong></p>",
+        why: "Afsluitende contactoproep, geen tussenkop.",
+      },
+    ],
+    gerelateerd: [
+      { label: "Legionellapreventie", href: "/legionellapreventie" },
+      { label: "Legionella desinfectie", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
+      { label: "Thermische desinfectie", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
+      { label: "Legionella watermonsters", href: "/legionella-watermonsters" },
+      { label: "Anti-legionella douchekoppen", href: "/legionella-douchekoppen" },
+    ],
+  },
   {
     bron: beheer,
     oudeSlug: "uitvoering-beheersmaatregelen",

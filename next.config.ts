@@ -21,7 +21,7 @@ const interim: [string, string][] = [
   ["/diensten/legionella-douchekoppen", "/legionella-douchekoppen"],
   ["/diensten/aanpassen-drinkwaterinstallatie", "/aanpassen-drinkwaterinstallatie"],
   ["/diensten/stinkend-drinkwater-verhelpen", "/stinkend-drinkwater-uit-uw-waterleidingsysteem-verhelpen"],
-  ["/diensten/legionella-uitbraak", "/lp/legionellabestrijding"],
+  ["/diensten/legionella-uitbraak", "/legionella-overschrijding"],
   ["/branches/hotels", "/lp/legionellabestrijding/hotels"],
   ["/branches/zorginstellingen", "/lp/legionellabestrijding/verzorgingstehuizen"],
   ["/branches/sportaccommodaties", "/lp/legionellabestrijding/sportverenigingen"],

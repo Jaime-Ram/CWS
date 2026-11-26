@@ -54,7 +54,7 @@ export default function TopBar() {
             </p>
           </div>
           <p className="flex flex-wrap items-center gap-x-6 gap-y-1 max-sm:hidden">
-            <Link href="/diensten/legionella-uitbraak" className="text-white underline-offset-4 hover:underline">
+            <Link href="/legionella-overschrijding" className="text-white underline-offset-4 hover:underline">
               Spoed bij een uitbraak
             </Link>
             <a href={site.phoneHref} className="hover:text-white">
