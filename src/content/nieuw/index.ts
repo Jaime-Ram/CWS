@@ -8,6 +8,7 @@ import watermonstersOverig from "./watermonsters-koeltorens-overige-installaties
 import reiniging from "./chemische-reiniging-desinfectie-drinkwaterinstallatie.json";
 import stinkend from "./kraanwater-ruikt-naar-rotte-eieren.json";
 import aanpassen from "./drinkwaterinstallatie-aanpassen.json";
+import beheer from "./legionellabeheersplan-uitvoeren.json";
 
 /**
  * Nieuwe teksten van de klant (Teksten website.zip, nov 2026). De tekst zelf komt
@@ -44,6 +45,42 @@ export type NieuwePagina = {
 };
 
 export const nieuwePaginas: NieuwePagina[] = [
+  {
+    bron: beheer,
+    oudeSlug: "uitvoering-beheersmaatregelen",
+    navName: "Uitvoering beheersmaatregelen",
+    h1: "Uitvoering legionellabeheersplan",
+    seo: {
+      title: "Legionellabeheersplan uitvoeren | Legionellabeheer uitbesteden",
+      description:
+        "Laat uw legionellabeheersplan uitvoeren. Wij verzorgen periodiek spoelen, temperatuurmetingen, controles en registratie door heel Nederland.",
+    },
+    image: "/images/nieuw/legionella-temperatuurcontrole-tappunt.jpg",
+    bewerkingen: [
+      {
+        find: "<h2>Welke beheersmaatregelen voeren wij uit?</h2>",
+        replace: "<h2>Welke legionellabeheersmaatregelen voeren wij uit?</h2>",
+        why: "Kop uit het SEO-advies.",
+      },
+      {
+        find: "etingen, controles, analyserapporten en eventuele corrigerende maatregelen.</p>\n<h2>Waarom legionellabeheer uitbesteden?</h2>",
+        replace: "etingen, controles, analyserapporten en eventuele corrigerende maatregelen.</p>\n<h3>Waarom legionellabeheer uitbesteden?</h3>",
+        why: "Vraag binnen het blok veelgestelde vragen, geen hoofdkop.",
+      },
+      {
+        find: "<h2>Legionellabeheersmaatregelen laten uitvoeren?</h2>",
+        replace: "<p><strong>Legionellabeheersmaatregelen laten uitvoeren?</strong></p>",
+        why: "Afsluitende vraag, geen tussenkop.",
+      },
+    ],
+    gerelateerd: [
+      { label: "Legionella risicoanalyse en beheersplan volgens BRL 6010", href: "/legionella-risicoanalyse-beheersplan" },
+      { label: "Legionellapreventie en beheersmaatregelen", href: "/legionellapreventie" },
+      { label: "Thermische desinfectie van drinkwaterleidingen", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
+      { label: "Keerklepcontrole en terugstroombeveiliging", href: "/keerklepcontrole" },
+      { label: "Waterleiding reinigen en desinfecteren", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
+    ],
+  },
   {
     bron: aanpassen,
     oudeSlug: "aanpassen-drinkwaterinstallatie",
