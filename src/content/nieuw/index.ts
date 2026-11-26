@@ -1,5 +1,6 @@
 import keerklep from "./keerklepcontrole.json";
 import risico from "./legionella-risicoanalyse-beheersplan.json";
+import sediment from "./sediment-verwijderen-uit-boilers.json";
 
 /**
  * Nieuwe teksten van de klant (Teksten website.zip, nov 2026). De tekst zelf komt
@@ -31,6 +32,40 @@ export type NieuwePagina = {
 };
 
 export const nieuwePaginas: NieuwePagina[] = [
+  {
+    bron: sediment,
+    oudeSlug: "sediment-verwijderen-uit-boilers",
+    navName: "Sediment verwijderen uit boilers",
+    seo: {
+      title: "Sediment verwijderen uit boilers | Boiler reinigen",
+      description:
+        "Sediment verwijderen uit boilers voorkomt ophoping van kalk, slib en corrosieproducten. Lees meer over professioneel boileronderhoud en legionellapreventie.",
+    },
+    image: "/images/nieuw/sediment-verwijderen-uit-boiler.jpg",
+    bewerkingen: [
+      {
+        find: "<h2>Wat wij doen</h2>",
+        replace: "<h2>Wat wij doen bij boileronderhoud</h2>",
+        why: "Kop uit het SEO-advies.",
+      },
+      {
+        find: "<h2>Wat u van ons krijgt</h2>",
+        replace: "<h2>Wat u krijgt bij periodiek boileronderhoud</h2>",
+        why: "Kop uit het SEO-advies.",
+      },
+      {
+        find: "</li></ul>\n<p>De mogelijkheid om de werkzaamheden te combineren met een keerklepcontrole tijdens één bezoek</p>",
+        replace: "</li><li>De mogelijkheid om de werkzaamheden te combineren met een keerklepcontrole tijdens één bezoek.</li></ul>",
+        why: "Laatste opsommingspunt stond los van de lijst in het document.",
+      },
+    ],
+    gerelateerd: [
+      { label: "Legionellapreventie", href: "/legionellapreventie" },
+      { label: "Boilerreiniging", href: "/boiler-reiniging" },
+      { label: "Waterleidingreiniging", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
+      { label: "Keerklepcontrole", href: "/keerklepcontrole" },
+    ],
+  },
   {
     bron: keerklep,
     oudeSlug: "keerklepcontrole",

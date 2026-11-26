@@ -280,6 +280,24 @@
     border-radius: 14px;
     vertical-align: top;
   }
+
+  /* Meerdere foto's achter elkaar: naast elkaar in één rij. */
+  .prose-cws .cws-fotos {
+    display: flex;
+    gap: 1rem;
+  }
+  .prose-cws .cws-fotos img {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 22rem;
+    object-fit: cover;
+    margin: 0;
+  }
+  @media (max-width: 639px) {
+    .prose-cws .cws-fotos img {
+      height: 14rem;
+    }
+  }
   .prose-cws p:has(> img + img) img,
   .prose-cws p:has(> img + br + img) img {
     max-width: calc(50% - 0.5rem);

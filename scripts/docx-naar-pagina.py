@@ -147,6 +147,17 @@ out_blocks = []
 for b in blocks:
     out_blocks.append("<ul>" + "".join(f"<li>{li}</li>" for li in b) + "</ul>" if isinstance(b, list) else b)
 
+# Foto's die direct na elkaar staan komen naast elkaar in één rij.
+merged = []
+for b in out_blocks:
+    if b.startswith("<p><img") and merged and merged[-1].startswith(('<p><img', '<p class="cws-fotos">')):
+        prev = merged.pop()
+        imgs = re.findall(r"<img[^>]*>", prev) + re.findall(r"<img[^>]*>", b)
+        merged.append('<p class="cws-fotos">' + "".join(imgs) + "</p>")
+    else:
+        merged.append(b)
+out_blocks = merged
+
 data = {
     "slug": args.slug,
     "h1": h1,
