@@ -70,7 +70,7 @@ export const menu = [
     label: "Diensten",
     href: "/diensten",
     items: [
-      { label: "Reiniging en desinfectie", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
+      { label: "Reiniging en desinfectie", href: "/chemische-reiniging-desinfectie-drinkwaterinstallatie" },
       { label: "Stinkend drinkwater verhelpen", href: "/stinkend-drinkwater-uit-uw-waterleidingsysteem-verhelpen" },
       { label: "Aanpassen drinkwaterinstallatie", href: "/aanpassen-drinkwaterinstallatie" },
       { label: "Uitvoering beheersmaatregelen", href: "/uitvoering-beheersmaatregelen" },

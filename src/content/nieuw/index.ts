@@ -5,6 +5,7 @@ import boiler from "./boilerreiniging.json";
 import douchekoppen from "./anti-legionella-douchekoppen-filters.json";
 import watermonsters from "./legionella-watermonsters.json";
 import watermonstersOverig from "./watermonsters-koeltorens-overige-installaties.json";
+import reiniging from "./chemische-reiniging-desinfectie-drinkwaterinstallatie.json";
 
 /**
  * Nieuwe teksten van de klant (Teksten website.zip, nov 2026). De tekst zelf komt
@@ -19,9 +20,11 @@ type Bron = {
   html: string;
   faqTitle: string | null;
   faq: { q: string; a: string }[];
+  faqOutro?: string;
 };
 
-type Bewerking = { find: string; replace: string; why: string };
+/** Zoek-en-vervang op de tekst; `alle` vervangt elke keer dat de tekst voorkomt. */
+type Bewerking = { find: string; replace: string; why: string; alle?: boolean };
 
 export type NieuwePagina = {
   bron: Bron;
@@ -39,6 +42,36 @@ export type NieuwePagina = {
 };
 
 export const nieuwePaginas: NieuwePagina[] = [
+  {
+    bron: reiniging,
+    oudeSlug: "reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem",
+    navName: "Reiniging en desinfectie",
+    seo: {
+      title: "Chemische reiniging en desinfectie drinkwaterinstallatie | CWS",
+      description:
+        "Chemische reiniging en desinfectie van drinkwaterinstallaties bij legionella, vervuiling of biofilm. Clean Water Systems helpt u met een effectieve aanpak.",
+    },
+    image: "/images/nieuw/chemische-reiniging-drinkwaterinstallatie.jpg",
+    bewerkingen: [
+      {
+        find: "<p><strong>Bekijk onze animatie over de reiniging en desinfectie van een drinkwatersysteem.</strong></p>",
+        replace: "<p><strong>Bekijk onze animatie over de reiniging en desinfectie van een drinkwatersysteem.</strong></p>\n<div data-video=\"3jzL90m1dvs\"></div>",
+        alle: true,
+        why: "De animatie van de oude pagina op de plekken waar de tekst ernaar verwijst.",
+      },
+      {
+        find: "<h2>Wanneer is chemische reiniging en desinfectie nodig?</h2>",
+        replace: "<p class=\"cws-fotos\"><img src=\"/images/nieuw/chemische-reiniging-drinkwaterinstallatie.jpg\" alt=\"Chemische reiniging van een drinkwaterinstallatie door Clean Water Systems\"><img src=\"/images/nieuw/desinfectie-waterleiding.jpg\" alt=\"Desinfectie van drinkwaterleidingen tegen legionella\"></p>\n<h2>Wanneer is chemische reiniging en desinfectie nodig?</h2>",
+        why: "De twee foto's uit de map, met bestandsnamen en alt-teksten uit het SEO-advies.",
+      },
+    ],
+    gerelateerd: [
+      { label: "Legionellapreventie", href: "/legionellapreventie" },
+      { label: "Thermische desinfectie", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
+      { label: "Boiler reinigen", href: "/boiler-reiniging" },
+      { label: "Legionella watermonsters", href: "/legionella-watermonsters" },
+    ],
+  },
   {
     bron: watermonstersOverig,
     navName: "Watermonsters overig",
@@ -318,7 +351,7 @@ export function pasToe(p: NieuwePagina) {
   let html = p.bron.html;
   for (const b of p.bewerkingen ?? []) {
     if (!html.includes(b.find)) throw new Error(`Bewerking niet gevonden op ${p.bron.slug}: ${b.find.slice(0, 60)}`);
-    html = html.replace(b.find, b.replace);
+    html = b.alle ? html.split(b.find).join(b.replace) : html.replace(b.find, b.replace);
   }
   return html;
 }

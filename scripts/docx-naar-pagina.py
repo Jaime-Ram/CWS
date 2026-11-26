@@ -65,7 +65,8 @@ def plain(p):
     return "".join(t.text or "" for t in p.iter(W + "t")).strip()
 
 
-blocks, faq, seo = [], [], []
+blocks, faq, seo, outro = [], [], [], []
+faq_numbered = False
 h1 = None
 mode = "body"
 ul = None
@@ -123,11 +124,24 @@ for el in body:
     ul = None
 
     if mode == "faq":
-        if all_bold:
+        numbered = re.match(r"^\d+\.\s", text)
+        if faq and faq_numbered and all_bold and not numbered:
+            # Afsluiting na genummerde vragen: komt onder de vragen te staan.
+            mode = "outro"
+        elif CTA.match(text):
+            continue  # de vragensectie heeft een eigen offerteknop
+        elif all_bold:
+            if not faq:
+                faq_numbered = bool(numbered)
             pending_q = {"q": re.sub(r"^\d+\.\s*", "", text).strip(), "a": []}
             faq.append(pending_q)
+            continue
         elif pending_q:
             pending_q["a"].append(inner)
+            continue
+    if mode == "outro":
+        if not CTA.match(text):
+            outro.append(f"<p><strong>{html.escape(text, quote=False)}</strong></p>" if all_bold else f"<p>{inner}</p>")
         continue
 
     if h1 is None and all_bold:
@@ -171,6 +185,7 @@ data = {
     "html": "\n".join(out_blocks),
     "faqTitle": locals().get("faq_title"),
     "faq": [{"q": f["q"], "a": "\n".join(f["a"])} for f in faq],
+    "faqOutro": "\n".join(outro),
     "seoRaw": seo,
 }
 os.makedirs(args.out, exist_ok=True)

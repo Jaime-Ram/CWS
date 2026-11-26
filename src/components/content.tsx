@@ -107,7 +107,7 @@ export function SideNav({ current }: { current?: string }) {
 
 const standingForLinks: Record<string, string> = {
   "Risico inventarisatie": "/legionella-risicoanalyse-beheersplan",
-  "Desinfectie waterleidingsystemen": "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem",
+  "Desinfectie waterleidingsystemen": "/chemische-reiniging-desinfectie-drinkwaterinstallatie",
   "Keerklep controle": "/keerklepcontrole",
 };
 

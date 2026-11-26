@@ -16,7 +16,7 @@ export const homeContent = {
   ],
   supportTitle: "Complete ondersteuning op het gebied van waterveiligheid",
   support: [
-    "Van het <a href=\"/keerklepcontrole\">controleren van terugstroombeveiligingen</a> en het <a href=\"/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem\">reinigen en desinfecteren van waterleidingen</a> tot het <a href=\"/legionella-risicoanalyse-beheersplan\">opsporen van risicovolle situaties</a> en het <a href=\"/aanpassen-drinkwaterinstallatie\">aanpassen van drinkwaterinstallaties</a>.",
+    "Van het <a href=\"/keerklepcontrole\">controleren van terugstroombeveiligingen</a> en het <a href=\"/chemische-reiniging-desinfectie-drinkwaterinstallatie\">reinigen en desinfecteren van waterleidingen</a> tot het <a href=\"/legionella-risicoanalyse-beheersplan\">opsporen van risicovolle situaties</a> en het <a href=\"/aanpassen-drinkwaterinstallatie\">aanpassen van drinkwaterinstallaties</a>.",
     "Wij ondersteunen bedrijven, instellingen en vastgoedeigenaren bij uiteenlopende vraagstukken rondom de veiligheid en kwaliteit van drinkwater.",
     "Of het nu gaat om een periodieke controle, een <a href=\"/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem\">bestaande legionellaoverschrijding</a>, vervuiling in de leidingen of het oplossen van technische gebreken: wij denken met u mee en stemmen onze werkzaamheden af op de situatie.",
   ],

@@ -44,6 +44,7 @@ export type ContentPage = {
   /** Alleen bij nieuwe teksten van de klant. */
   faqTitle?: string | null;
   faq?: { q: string; a: string }[];
+  faqOutro?: string;
   gerelateerd?: { label: string; href: string }[];
 };
 
@@ -55,6 +56,14 @@ const vervangen = new Map(nieuwePaginas.filter((p) => p.oudeSlug).map((p) => [p.
 const relink = (blocks: Block[]) =>
   blocks.map((b) => (b.type === "html" ? { ...b, html: herschrijfLinks(b.html) } : b));
 
+/** Een markering <div data-video="ID"></div> in de tekst wordt een YouTube-blok. */
+function metVideos(html: string): Block[] {
+  return html
+    .split(/<div data-video="([^"]+)"><\/div>/)
+    .map((deel, i): Block => (i % 2 ? { type: "youtube", id: deel, title: "Animatie reiniging en desinfectie" } : { type: "html", html: deel }))
+    .filter((b) => b.type === "youtube" || b.html.trim());
+}
+
 const alsPagina = (nieuw: NieuwePagina, oud?: ContentPage): ContentPage => ({
   oldPath: oud?.oldPath ?? "",
   slug: nieuw.bron.slug,
@@ -65,9 +74,10 @@ const alsPagina = (nieuw: NieuwePagina, oud?: ContentPage): ContentPage => ({
   navName: nieuw.navName,
   image: nieuw.image ?? oud?.image ?? null,
   product: null,
-  blocks: [{ type: "html", html: herschrijfLinks(pasToe(nieuw)) }],
+  blocks: metVideos(herschrijfLinks(pasToe(nieuw))),
   faqTitle: nieuw.faqTitle ?? nieuw.bron.faqTitle,
   faq: nieuw.bron.faq,
+  faqOutro: nieuw.bron.faqOutro,
   gerelateerd: nieuw.gerelateerd?.map((l) => ({ ...l, href: nieuwAdres(l.href) })),
 });
 

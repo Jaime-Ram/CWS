@@ -138,6 +138,9 @@ export default async function Page({ params }: Props) {
           <div className="mt-12">
             <NumberedAccordion items={page.faq} />
           </div>
+          {page.faqOutro && (
+            <div className="prose-cws mt-10" dangerouslySetInnerHTML={{ __html: page.faqOutro }} />
+          )}
           <div className="mt-10">
             <PrimaryButton href="/offerte-aanvragen">Vraag vrijblijvend een offerte aan</PrimaryButton>
           </div>
