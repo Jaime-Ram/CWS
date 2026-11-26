@@ -60,7 +60,7 @@ export const menu = [
       { label: "Risico inventarisatie en beheersplan", href: "/legionella-risicoanalyse-beheersplan" },
       { label: "Keerklepcontrole", href: "/keerklepcontrole" },
       { label: "Sediment verwijderen uit boilers", href: "/sediment-verwijderen-uit-boilers" },
-      { label: "Boilers reinigen", href: "/boiler-reiniging" },
+      { label: "Boilers reinigen", href: "/boilerreiniging" },
       { label: "Anti-legionella douchekoppen", href: "/legionella-douchekoppen" },
       { label: "Watermonsters legionella", href: "/legionella-watermonsters" },
     ],

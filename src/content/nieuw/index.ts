@@ -1,6 +1,7 @@
 import keerklep from "./keerklepcontrole.json";
 import risico from "./legionella-risicoanalyse-beheersplan.json";
 import sediment from "./sediment-verwijderen-uit-boilers.json";
+import boiler from "./boilerreiniging.json";
 
 /**
  * Nieuwe teksten van de klant (Teksten website.zip, nov 2026). De tekst zelf komt
@@ -24,6 +25,8 @@ export type NieuwePagina = {
   /** Adres van de pagina op de oude site; verwijst voortaan door. */
   oudeSlug: string;
   navName: string;
+  /** Alleen als het SEO-advies een andere H1 voorstelt dan het document. */
+  h1?: string;
   seo: { title: string; description: string };
   image?: string;
   bewerkingen?: Bewerking[];
@@ -32,6 +35,50 @@ export type NieuwePagina = {
 };
 
 export const nieuwePaginas: NieuwePagina[] = [
+  {
+    bron: boiler,
+    oudeSlug: "boiler-reiniging",
+    navName: "Boilers reinigen",
+    h1: "Boiler reinigen en ontkalken",
+    seo: {
+      title: "Boiler reinigen en ontkalken | Professionele boilerreiniging",
+      description:
+        "Boiler vervuild door kalk, sediment of biofilm? Wij reinigen en ontkalken boilers en verzorgen indien nodig aanvullende desinfectie. Vraag een offerte aan.",
+    },
+    bewerkingen: [
+      {
+        find: "<p>Wanneer het spuien van sediment niet meer voldoende is, gaan we een stap verder. Tijdens een boilerreiniging verwijderen we chemisch de inwendige kalkaanslag en biofilm. Vervolgens desinfecteren we het vat, zodat de boiler weer schoon en hygiënisch in gebruik kan worden genomen.</p>",
+        replace: "<p>Wanneer spuien van een boiler niet meer voldoende is om sediment en vervuiling te verwijderen, kan een grondige inwendige reiniging noodzakelijk zijn. Tijdens een professionele boilerreiniging verwijderen we kalkaanslag, biofilm en andere hardnekkige afzettingen uit het boilerreservoir. Indien nodig verzorgen we aansluitend een desinfectie, zodat het toestel weer hygiënisch in gebruik kan worden genomen.</p>",
+        why: "Sterkere eerste alinea met het zoekwoord, voorstel uit het SEO-advies.",
+      },
+      {
+        find: "<h2>Wanneer is reiniging en/of desinfectie nodig in plaats van spuien?</h2>",
+        replace: "<h2>Wanneer is spuien niet meer voldoende?</h2>",
+        why: "Kop uit het SEO-advies.",
+      },
+      {
+        find: "<h2>Wat kunt u van ons verwachten?</h2>",
+        replace: "<h2>Hoe verloopt een professionele boilerreiniging?</h2>",
+        why: "Kop uit het SEO-advies.",
+      },
+      {
+        find: "<h2>Wat krijgt u van ons?</h2>",
+        replace: "<h2>Wat krijgt u van ons bij een boilerreiniging?</h2>",
+        why: "Kop uit het SEO-advies.",
+      },
+      {
+        find: "</li></ul>\n<p><a class=\"cws-cta\" href=\"/offerte-aanvragen\">Vraag vrijblijvend een offerte aan</a></p>",
+        replace: "</li></ul>\n<h2>Boiler laten reinigen of ontkalken?</h2>\n<p>Heeft uw boiler last van kalkaanslag, sediment, biofilm of teruglopende prestaties? Wij beoordelen de situatie en adviseren welke reinigings- of desinfectiemethode geschikt is voor uw installatie.</p>\n<p><a class=\"cws-cta\" href=\"/offerte-aanvragen\">Vraag vrijblijvend een offerte aan</a></p>",
+        why: "Afsluiting met het zoekwoord, voorstel uit het SEO-advies.",
+      },
+    ],
+    gerelateerd: [
+      { label: "Legionella desinfectie", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
+      { label: "Thermische desinfectie", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
+      { label: "Legionellapreventie", href: "/legionellapreventie" },
+      { label: "Sediment verwijderen uit boilers", href: "/sediment-verwijderen-uit-boilers" },
+    ],
+  },
   {
     bron: sediment,
     oudeSlug: "sediment-verwijderen-uit-boilers",

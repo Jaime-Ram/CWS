@@ -56,7 +56,7 @@ export const pages: ContentPage[] = applyFixes(pagesJson as ContentPage[]).map((
     kind: "page",
     title: nieuw.seo.title,
     description: nieuw.seo.description,
-    h1: nieuw.bron.h1,
+    h1: nieuw.h1 ?? nieuw.bron.h1,
     navName: nieuw.navName,
     image: nieuw.image ?? oud.image,
     product: null,
