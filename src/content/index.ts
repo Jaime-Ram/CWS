@@ -45,7 +45,7 @@ export type ContentPage = {
   faqTitle?: string | null;
   faq?: { q: string; a: string }[];
   faqOutro?: string;
-  gerelateerd?: { label: string; href: string }[];
+  faqKnop?: string;
 };
 
 export type Card = { title: string; text: string; image: string | null; href: string | null };
@@ -83,7 +83,7 @@ const alsPagina = (nieuw: NieuwePagina, oud?: ContentPage): ContentPage => ({
   faqTitle: nieuw.faqTitle ?? nieuw.bron.faqTitle,
   faq: nieuw.bron.faq,
   faqOutro: nieuw.bron.faqOutro,
-  gerelateerd: nieuw.gerelateerd?.map((l) => ({ ...l, href: nieuwAdres(l.href) })),
+  faqKnop: nieuw.faqKnop,
 });
 
 const bestaand: ContentPage[] = applyFixes(pagesJson as ContentPage[]).map((oud) => {

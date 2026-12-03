@@ -87,7 +87,6 @@ export default async function Page({ params }: Props) {
       <div hidden data-offerte-pagina={page.kind === "product" ? page.h1 : shortName(page)} data-offerte-kenmerk={kenmerk} />
       <HeroSmall
         title={page.h1}
-        text={page.description}
         actions={
           <>
             <PrimaryButton href="/offerte-aanvragen">
@@ -112,20 +111,6 @@ export default async function Page({ params }: Props) {
           <div className="grid grid-cols-[minmax(0,1fr)_320px] gap-14 max-lg:grid-cols-1 max-lg:gap-10">
             <article className="min-w-0">
               <BlocksMetProducten page={page} />
-              {page.gerelateerd && page.gerelateerd.length > 0 && (
-                <nav aria-label="Gerelateerde diensten" className="card mt-10 p-6">
-                  <h2 className="text-[18px]">Gerelateerde diensten</h2>
-                  <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-                    {page.gerelateerd.map((l) => (
-                      <li key={l.label}>
-                        <Link href={l.href} className="text-[15px] font-medium text-primary underline-offset-4 hover:underline">
-                          {l.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )}
             </article>
             <SideNav current={href} />
           </div>
@@ -141,9 +126,11 @@ export default async function Page({ params }: Props) {
           {page.faqOutro && (
             <div className="prose-cws mt-10" dangerouslySetInnerHTML={{ __html: page.faqOutro }} />
           )}
-          <div className="mt-10">
-            <PrimaryButton href="/offerte-aanvragen">Vraag vrijblijvend een offerte aan</PrimaryButton>
-          </div>
+          {page.faqKnop && (
+            <div className="mt-10">
+              <PrimaryButton href="/offerte-aanvragen">{page.faqKnop}</PrimaryButton>
+            </div>
+          )}
           <JsonLd data={faqSchema(page.faq)} />
         </Section>
       )}
