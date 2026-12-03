@@ -16,9 +16,9 @@ import koeltoren from "./koeltoren-reinigen-desinfecteren.json";
 
 /**
  * Nieuwe teksten van de klant (Teksten website.zip, nov 2026). De tekst zelf komt
- * letterlijk uit hun document (scripts/docx-naar-pagina.py). Wat wij daarop
- * aanpassen volgt uit het SEO-advies in datzelfde document en staat per pagina
- * bij `bewerkingen`, met de reden erbij, zodat het herleidbaar blijft.
+ * letterlijk uit hun document (scripts/docx-naar-pagina.py). Alleen wat het document
+ * zelf vraagt (foto's uit de map, links, opmaak) staat per pagina bij `bewerkingen`,
+ * met de reden erbij. Geen eigen teksten, koppen of blokken toevoegen.
  */
 
 type Bron = {
@@ -44,8 +44,8 @@ export type NieuwePagina = {
   seo: { title: string; description: string };
   image?: string;
   bewerkingen?: Bewerking[];
-  /** Interne links uit het SEO-advies, met beschrijvende linkteksten. */
-  gerelateerd?: { label: string; href: string }[];
+  /** Knop onder de veelgestelde vragen, alleen als die in het document staat. */
+  faqKnop?: string;
 };
 
 export const nieuwePaginas: NieuwePagina[] = [
@@ -59,17 +59,12 @@ export const nieuwePaginas: NieuwePagina[] = [
         "Koeltoren reinigen en desinfecteren? Voorkom legionellagroei met grondige reiniging, biofilmverwijdering en periodieke legionellacontrole.",
     },
     image: "/images/nieuw/koeltoren-reinigen-desinfecteren.jpg",
-    gerelateerd: [
-      { label: "Legionellapreventie", href: "/legionellapreventie" },
-      { label: "Reinigen en desinfecteren van drinkwaterinstallaties", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
-      { label: "Legionellaonderzoek en watermonstername", href: "/legionella-watermonsters" },
-      { label: "Watermonsters voor koeltorens", href: "/watermonsters-koeltorens-overige-installaties" },
-    ],
   },
   {
     bron: preventie,
     oudeSlug: "legionellapreventie",
     navName: "Legionellapreventie",
+    faqKnop: "Vraag vrijblijvend een offerte aan",
     seo: {
       title: "Legionellapreventie en legionellabeheer | Clean Water Systems",
       description:
@@ -81,14 +76,6 @@ export const nieuwePaginas: NieuwePagina[] = [
         replace: "<p>Meer informatie over de waterwerkbladen? Klik op onderstaande link:<br><a href=\"https://www.infodwi.nl/waterwerkbladen/\" target=\"_blank\" rel=\"noopener noreferrer\">www.infodwi.nl/waterwerkbladen</a></p>",
         why: "Het webadres van de waterwerkbladen als klikbare link.",
       },
-    ],
-    gerelateerd: [
-      { label: "Chemische reiniging en desinfectie", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
-      { label: "Keerklepcontrole", href: "/keerklepcontrole" },
-      { label: "Dode leidingdelen verwijderen", href: "/aanpassen-drinkwaterinstallatie" },
-      { label: "Boilerreiniging", href: "/boiler-reiniging" },
-      { label: "Watermonstername", href: "/legionella-watermonsters" },
-      { label: "Spoedhulp bij een legionella-overschrijding", href: "/legionella-overschrijding" },
     ],
   },
   {
@@ -102,17 +89,6 @@ export const nieuwePaginas: NieuwePagina[] = [
     },
     image: "/images/nieuw/thermische-desinfectie-drinkwaterleidingen.jpg",
     bewerkingen: [
-      {
-        find: "Wilt u weten of thermische desinfectie geschikt is voor uw drinkwaterinstallatie? Neem contact met ons op voor advies of een vrijblijvende offerte.</strong></p>",
-        replace: "Wilt u weten of thermische desinfectie geschikt is voor uw drinkwaterinstallatie? Neem contact met ons op voor advies of een vrijblijvende offerte.</strong></p>\n<p><a class=\"cws-cta\" href=\"/offerte-aanvragen\">Vraag vrijblijvend een offerte aan</a></p>",
-        why: "Offerteknop onder de afsluiting, zoals op de andere dienstpagina's.",
-      },
-    ],
-    gerelateerd: [
-      { label: "Chemische desinfectie van drinkwaterleidingen", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
-      { label: "Legionella bestrijden", href: "/legionella-overschrijding" },
-      { label: "Waterleiding reinigen en desinfecteren", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
-      { label: "Legionella risicoanalyse en beheersplan", href: "/legionella-risicoanalyse-beheersplan" },
     ],
   },
   {
@@ -131,19 +107,11 @@ export const nieuwePaginas: NieuwePagina[] = [
         why: "Afsluitende contactoproep, geen tussenkop.",
       },
     ],
-    gerelateerd: [
-      { label: "Legionellapreventie", href: "/legionellapreventie" },
-      { label: "Legionella desinfectie", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
-      { label: "Thermische desinfectie", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
-      { label: "Legionella watermonsters", href: "/legionella-watermonsters" },
-      { label: "Anti-legionella douchekoppen", href: "/legionella-douchekoppen" },
-    ],
   },
   {
     bron: beheer,
     oudeSlug: "uitvoering-beheersmaatregelen",
     navName: "Uitvoering beheersmaatregelen",
-    h1: "Uitvoering legionellabeheersplan",
     seo: {
       title: "Legionellabeheersplan uitvoeren | Legionellabeheer uitbesteden",
       description:
@@ -151,11 +119,6 @@ export const nieuwePaginas: NieuwePagina[] = [
     },
     image: "/images/nieuw/legionella-temperatuurcontrole-tappunt.jpg",
     bewerkingen: [
-      {
-        find: "<h2>Welke beheersmaatregelen voeren wij uit?</h2>",
-        replace: "<h2>Welke legionellabeheersmaatregelen voeren wij uit?</h2>",
-        why: "Kop uit het SEO-advies.",
-      },
       {
         find: "etingen, controles, analyserapporten en eventuele corrigerende maatregelen.</p>\n<h2>Waarom legionellabeheer uitbesteden?</h2>",
         replace: "etingen, controles, analyserapporten en eventuele corrigerende maatregelen.</p>\n<h3>Waarom legionellabeheer uitbesteden?</h3>",
@@ -166,13 +129,6 @@ export const nieuwePaginas: NieuwePagina[] = [
         replace: "<p><strong>Legionellabeheersmaatregelen laten uitvoeren?</strong></p>",
         why: "Afsluitende vraag, geen tussenkop.",
       },
-    ],
-    gerelateerd: [
-      { label: "Legionella risicoanalyse en beheersplan volgens BRL 6010", href: "/legionella-risicoanalyse-beheersplan" },
-      { label: "Legionellapreventie en beheersmaatregelen", href: "/legionellapreventie" },
-      { label: "Thermische desinfectie van drinkwaterleidingen", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
-      { label: "Keerklepcontrole en terugstroombeveiliging", href: "/keerklepcontrole" },
-      { label: "Waterleiding reinigen en desinfecteren", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
     ],
   },
   {
@@ -202,12 +158,6 @@ export const nieuwePaginas: NieuwePagina[] = [
         why: "Foto's van de klant bij dode leidingdelen, met bestandsnamen uit het SEO-advies.",
       },
     ],
-    gerelateerd: [
-      { label: "Waterleidingen reinigen", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
-      { label: "Legionella desinfectie", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
-      { label: "Thermische desinfectie", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
-      { label: "Keerklepcontrole", href: "/keerklepcontrole" },
-    ],
   },
   {
     bron: stinkend,
@@ -222,11 +172,6 @@ export const nieuwePaginas: NieuwePagina[] = [
     bewerkingen: [
       {
         find: "<h2>Klik op de link om onze animatie te bekijken!</h2>\n<p>Reiniging en desinfectie van een drinkwatersysteem</p>",
-        replace: "<p><strong>Bekijk onze animatie: reiniging en desinfectie van een drinkwatersysteem.</strong></p>\n<div data-video=\"3jzL90m1dvs\"></div>",
-        why: "Eerste verwijzing naar de animatie: de animatie zelf staat hier, dus geen link nodig.",
-      },
-      {
-        find: "<h2>Klik op de link om onze animatie te bekijken!</h2>\n<p>Reiniging en desinfectie van een drinkwatersysteem</p>",
         replace: "<p><strong>Klik op de link om onze animatie te bekijken!</strong><br><a href=\"https://www.youtube.com/watch?v=3jzL90m1dvs\" target=\"_blank\" rel=\"noopener noreferrer\">Reiniging en desinfectie van een drinkwatersysteem</a></p>",
         alle: true,
         why: "Latere verwijzingen: link naar de animatie op YouTube (in het document stond er geen adres bij).",
@@ -237,16 +182,12 @@ export const nieuwePaginas: NieuwePagina[] = [
         why: "Afsluitende vraag, geen tussenkop.",
       },
     ],
-    gerelateerd: [
-      { label: "Drinkwaterleidingen reinigen en desinfecteren", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
-      { label: "Boiler reinigen", href: "/boiler-reiniging" },
-      { label: "Legionella watermonsters", href: "/legionella-watermonsters" },
-    ],
   },
   {
     bron: reiniging,
     oudeSlug: "reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem",
     navName: "Reiniging en desinfectie",
+    faqKnop: "Vraag een vrijblijvende offerte aan",
     seo: {
       title: "Chemische reiniging en desinfectie drinkwaterinstallatie | CWS",
       description:
@@ -266,12 +207,6 @@ export const nieuwePaginas: NieuwePagina[] = [
         why: "De twee foto's uit de map, met bestandsnamen en alt-teksten uit het SEO-advies.",
       },
     ],
-    gerelateerd: [
-      { label: "Legionellapreventie", href: "/legionellapreventie" },
-      { label: "Thermische desinfectie", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
-      { label: "Boiler reinigen", href: "/boiler-reiniging" },
-      { label: "Legionella watermonsters", href: "/legionella-watermonsters" },
-    ],
   },
   {
     bron: watermonstersOverig,
@@ -282,23 +217,12 @@ export const nieuwePaginas: NieuwePagina[] = [
         "Watermonsters van koeltorens, koelwater en proceswater laten onderzoeken? Wij coördineren monstername en analyse door een geaccrediteerd laboratorium.",
     },
     bewerkingen: [
-      {
-        find: "zorgen voor een passende aanpak.</strong></p>",
-        replace:
-          'zorgen voor een passende aanpak.</strong></p>\n<p><a class="cws-cta" href="/offerte-aanvragen">Vraag vrijblijvend een offerte aan</a></p>',
-        why: "Offerteknop onder de afsluiting, zoals op de andere dienstpagina's.",
-      },
-    ],
-    gerelateerd: [
-      { label: "Legionella watermonsters", href: "/legionella-watermonsters" },
-      { label: "Koeltoren reinigen en desinfecteren", href: "/koeltoren-reinigen-en-desinfecteren" },
     ],
   },
   {
     bron: watermonsters,
     oudeSlug: "legionella-watermonsters",
     navName: "Watermonsters legionella",
-    h1: "Legionella watermonsters laten nemen en onderzoeken",
     seo: {
       title: "Legionella watermonsters | Wateronderzoek en analyse",
       description:
@@ -311,12 +235,6 @@ export const nieuwePaginas: NieuwePagina[] = [
         replace: "<h2>Legionella watermonsters laten onderzoeken</h2>",
         why: "Tussenkop die in het document als gewone tekst stond; het SEO-advies noemt hem als H2.",
       },
-    ],
-    gerelateerd: [
-      { label: "Legionella risicoanalyse en beheersplan", href: "/legionella-risicoanalyse-beheersplan" },
-      { label: "Uitvoering legionellabeheersplan", href: "/uitvoering-beheersmaatregelen" },
-      { label: "Thermische desinfectie van drinkwaterleidingen", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
-      { label: "Waterleiding reinigen en desinfecteren", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
     ],
   },
   {
@@ -347,44 +265,12 @@ export const nieuwePaginas: NieuwePagina[] = [
     bron: boiler,
     oudeSlug: "boiler-reiniging",
     navName: "Boilers reinigen",
-    h1: "Boiler reinigen en ontkalken",
     seo: {
       title: "Boiler reinigen en ontkalken | Professionele boilerreiniging",
       description:
         "Boiler vervuild door kalk, sediment of biofilm? Wij reinigen en ontkalken boilers en verzorgen indien nodig aanvullende desinfectie. Vraag een offerte aan.",
     },
     bewerkingen: [
-      {
-        find: "<p>Wanneer het spuien van sediment niet meer voldoende is, gaan we een stap verder. Tijdens een boilerreiniging verwijderen we chemisch de inwendige kalkaanslag en biofilm. Vervolgens desinfecteren we het vat, zodat de boiler weer schoon en hygiënisch in gebruik kan worden genomen.</p>",
-        replace: "<p>Wanneer spuien van een boiler niet meer voldoende is om sediment en vervuiling te verwijderen, kan een grondige inwendige reiniging noodzakelijk zijn. Tijdens een professionele boilerreiniging verwijderen we kalkaanslag, biofilm en andere hardnekkige afzettingen uit het boilerreservoir. Indien nodig verzorgen we aansluitend een desinfectie, zodat het toestel weer hygiënisch in gebruik kan worden genomen.</p>",
-        why: "Sterkere eerste alinea met het zoekwoord, voorstel uit het SEO-advies.",
-      },
-      {
-        find: "<h2>Wanneer is reiniging en/of desinfectie nodig in plaats van spuien?</h2>",
-        replace: "<h2>Wanneer is spuien niet meer voldoende?</h2>",
-        why: "Kop uit het SEO-advies.",
-      },
-      {
-        find: "<h2>Wat kunt u van ons verwachten?</h2>",
-        replace: "<h2>Hoe verloopt een professionele boilerreiniging?</h2>",
-        why: "Kop uit het SEO-advies.",
-      },
-      {
-        find: "<h2>Wat krijgt u van ons?</h2>",
-        replace: "<h2>Wat krijgt u van ons bij een boilerreiniging?</h2>",
-        why: "Kop uit het SEO-advies.",
-      },
-      {
-        find: "</li></ul>\n<p><a class=\"cws-cta\" href=\"/offerte-aanvragen\">Vraag vrijblijvend een offerte aan</a></p>",
-        replace: "</li></ul>\n<h2>Boiler laten reinigen of ontkalken?</h2>\n<p>Heeft uw boiler last van kalkaanslag, sediment, biofilm of teruglopende prestaties? Wij beoordelen de situatie en adviseren welke reinigings- of desinfectiemethode geschikt is voor uw installatie.</p>\n<p><a class=\"cws-cta\" href=\"/offerte-aanvragen\">Vraag vrijblijvend een offerte aan</a></p>",
-        why: "Afsluiting met het zoekwoord, voorstel uit het SEO-advies.",
-      },
-    ],
-    gerelateerd: [
-      { label: "Legionella desinfectie", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
-      { label: "Thermische desinfectie", href: "/thermisch-desinfecteren-van-een-drinkwaterleidingsysteem" },
-      { label: "Legionellapreventie", href: "/legionellapreventie" },
-      { label: "Sediment verwijderen uit boilers", href: "/sediment-verwijderen-uit-boilers" },
     ],
   },
   {
@@ -399,26 +285,10 @@ export const nieuwePaginas: NieuwePagina[] = [
     image: "/images/nieuw/sediment-verwijderen-uit-boiler.jpg",
     bewerkingen: [
       {
-        find: "<h2>Wat wij doen</h2>",
-        replace: "<h2>Wat wij doen bij boileronderhoud</h2>",
-        why: "Kop uit het SEO-advies.",
-      },
-      {
-        find: "<h2>Wat u van ons krijgt</h2>",
-        replace: "<h2>Wat u krijgt bij periodiek boileronderhoud</h2>",
-        why: "Kop uit het SEO-advies.",
-      },
-      {
         find: "</li></ul>\n<p>De mogelijkheid om de werkzaamheden te combineren met een keerklepcontrole tijdens één bezoek</p>",
         replace: "</li><li>De mogelijkheid om de werkzaamheden te combineren met een keerklepcontrole tijdens één bezoek.</li></ul>",
         why: "Laatste opsommingspunt stond los van de lijst in het document.",
       },
-    ],
-    gerelateerd: [
-      { label: "Legionellapreventie", href: "/legionellapreventie" },
-      { label: "Boilerreiniging", href: "/boiler-reiniging" },
-      { label: "Waterleidingreiniging", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
-      { label: "Keerklepcontrole", href: "/keerklepcontrole" },
     ],
   },
   {
@@ -433,34 +303,17 @@ export const nieuwePaginas: NieuwePagina[] = [
     image: "/images/nieuw/keerklepcontrole-brandslanghaspel.jpg",
     bewerkingen: [
       {
-        find: "<h2>Waarom is een periodieke keerklepcontrole belangrijk?</h2>",
-        replace:
-          "<p>Wij verzorgen keerklepcontroles bij bedrijven, zorginstellingen, vastgoedbeheerders en utiliteitsgebouwen door heel Nederland.</p>\n<h2>Waarom is een periodieke keerklepcontrole belangrijk?</h2>",
-        why: "Zin over landelijke dekking bovenaan de pagina, uit het SEO-advies.",
-      },
-      {
         find: "<h2>Wat controleren wij?</h2>",
         replace:
-          '<p><img src="/images/nieuw/keerklepcontrole-brandslanghaspel.jpg" alt="Keerklepcontrole bij een brandslanghaspel"></p>\n<h2>Welke keerkleppen en terugstroombeveiligingen controleren wij?</h2>',
-        why: "Kop uit het SEO-advies; foto van de klant met beschrijvende bestandsnaam.",
-      },
-      {
-        find: "<h2>Iedere keerklep zorgvuldig gecontroleerd</h2>",
-        replace: "<h2>Hoe wordt een keerklep gecontroleerd?</h2>",
-        why: "Kop uit het SEO-advies.",
+          '<p><img src="/images/nieuw/keerklepcontrole-brandslanghaspel.jpg" alt="Keerklepcontrole bij een brandslanghaspel"></p>\n<h2>Wat controleren wij?</h2>',
+        why: "Foto van de klant uit de map, met beschrijvende bestandsnaam.",
       },
       {
         find: "<h2>Afgekeurde keerklep? Wij zorgen voor een snelle oplossing</h2>",
         replace:
-          '<p><img src="/images/nieuw/terugstroombeveiliging-drinkwaterinstallatie.jpg" alt="Controle van een terugstroombeveiliging in een drinkwaterinstallatie"></p>\n<h2>Afgekeurde keerklep? Wij verzorgen herstel en vervanging</h2>',
-        why: "Kop uit het SEO-advies; tweede foto van de klant.",
+          '<p><img src="/images/nieuw/terugstroombeveiliging-drinkwaterinstallatie.jpg" alt="Controle van een terugstroombeveiliging in een drinkwaterinstallatie"></p>\n<h2>Afgekeurde keerklep? Wij zorgen voor een snelle oplossing</h2>',
+        why: "Tweede foto van de klant uit de map.",
       },
-    ],
-    gerelateerd: [
-      { label: "Boiler reinigen en desinfecteren", href: "/boiler-reiniging" },
-      { label: "Drinkwaterinstallatie reinigen en desinfecteren", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
-      { label: "Legionellapreventie", href: "/legionellapreventie" },
-      { label: "Watermonstername", href: "/legionella-watermonsters" },
     ],
   },
   {
@@ -474,34 +327,6 @@ export const nieuwePaginas: NieuwePagina[] = [
     },
     image: "/images/nieuw/legionella-risicoanalyse-drinkwaterinstallatie.jpeg",
     bewerkingen: [
-      {
-        find: "<h2>Wat wij tijdens de analyse beoordelen</h2>",
-        replace: "<h2>Wat wordt gecontroleerd tijdens een risicoanalyse?</h2>",
-        why: "Kop uit het SEO-advies.",
-      },
-      {
-        find: "<h2>Voor wie is een risicoanalyse verplicht?</h2>",
-        replace: "<h2>Wanneer is een legionella risicoanalyse verplicht?</h2>",
-        why: "Kop uit het SEO-advies.",
-      },
-      {
-        find: "<h2>Zo werkt het bij ons</h2>",
-        replace: "<h2>Hoe wordt een legionella beheersplan opgesteld?</h2>",
-        why: "Kop uit het SEO-advies.",
-      },
-      {
-        find: '<p><a class="cws-cta" href="/offerte-aanvragen">Vraag een vrijblijvende offerte aan</a></p>\n<p><img',
-        replace:
-          '<p>Een professionele legionella risicoanalyse geeft inzicht in de risico\'s binnen uw collectieve drinkwaterinstallatie. Door de installatie systematisch te onderzoeken, kunnen omstandigheden die legionellagroei bevorderen tijdig worden vastgesteld. Op basis van de bevindingen wordt een praktisch legionella beheersplan opgesteld, met concrete maatregelen om de drinkwaterveiligheid te verbeteren en te waarborgen.</p>\n<p><a class="cws-cta" href="/offerte-aanvragen">Vraag een vrijblijvende offerte aan</a></p>\n<p><img',
-        why: "Aanvullende alinea na de introductie, uit het SEO-advies.",
-      },
-    ],
-    gerelateerd: [
-      { label: "Legionellapreventie", href: "/legionellapreventie" },
-      { label: "Legionella watermonsters", href: "/legionella-watermonsters" },
-      { label: "Waterleiding reinigen en desinfecteren", href: "/reiniging-en-desinfectie-van-een-drinkwaterleidingsysteem" },
-      { label: "Boiler reinigen", href: "/boiler-reiniging" },
-      { label: "Keerklepcontrole en terugstroombeveiliging", href: "/keerklepcontrole" },
     ],
   },
 ];

@@ -55,6 +55,17 @@ Service- en FAQ-structured data.
 ## Stuk 19: overig
 - [x] Cookieverklaring: tekst was al gelijk; knop "Cookie instellingen" zonder werking weg
 
+## Correctie 3 dec: alleen wat in het document staat
+Teruggedraaid omdat het niet in de tekst van de klant stond:
+- Blok "Gerelateerde diensten" onder elke dienstpagina
+- SEO-omschrijving als zichtbare tekst in de kop van elke pagina en op de homepage
+- Teksten en koppen uit het SEO-advies: andere H1's (boilers, watermonsters, beheersmaatregelen),
+  herschreven koppen, extra alinea's (risicoanalyse, keerklepcontrole, boilers)
+- Offerteknoppen die niet in het document staan (onder de vragen, thermisch, watermonsters overig)
+- Tekst in het blok "Veelgestelde vragen" op de homepage
+Blijft staan: tekst letterlijk uit het document, foto's uit de mappen, links die het document noemt,
+SEO-titel, description en adres (onzichtbaar in de pagina).
+
 ## Bewust niet gedaan
 - Foto's bij Boilers reinigen: volgens het document komen ze van een Deense bedrijfssite en
   een Franse blog. Niet gebruikt zonder toestemming.

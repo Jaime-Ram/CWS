@@ -50,7 +50,7 @@ export function HeroSmall({
   actions,
 }: {
   title: string;
-  text: string;
+  text?: string;
   actions?: ReactNode;
 }) {
   return (
@@ -62,7 +62,7 @@ export function HeroSmall({
           <div className="container-default relative">
             <div className="max-w-[420px] pb-16 pt-36 max-lg:pt-32 max-md:pb-12 max-md:pt-28">
               <h1 className="text-white">{title}</h1>
-              <p className="mt-4 text-[15px] leading-[1.6em] text-neutral-300">{text}</p>
+              {text && <p className="mt-4 text-[15px] leading-[1.6em] text-neutral-300">{text}</p>}
               {actions && <div className="mt-6 flex flex-wrap gap-3">{actions}</div>}
             </div>
           </div>

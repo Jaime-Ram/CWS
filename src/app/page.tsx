@@ -71,7 +71,6 @@ export default function HomePage() {
       <Hero
         eyebrow="Adviesbureau voor waterinstallaties sinds 2008"
         title={homeContent.h1}
-        text={homeContent.seo.description}
         actions={
           <>
             <PrimaryButton href="/offerte-aanvragen">Offerte aanvragen</PrimaryButton>
@@ -153,15 +152,13 @@ export default function HomePage() {
                 </ul>
               </nav>
             ))}
-          <div className="card flex flex-col items-start p-7 max-sm:p-6">
-            <h2 className="text-[22px]">Veelgestelde vragen</h2>
-            <p className="mt-3 text-[15px] leading-[1.6em]">
-              Antwoorden op de meest gestelde vragen over legionellapreventie en drinkwaterinstallaties.
-            </p>
-            <SecondaryButton href="/veelgestelde-vragen" className="mt-auto">
-              Bekijk alle vragen
-            </SecondaryButton>
-          </div>
+          <nav aria-label="Veelgestelde vragen" className="card p-7 max-sm:p-6">
+            <h2 className="text-[22px]">
+              <Link href="/veelgestelde-vragen" className="transition-colors hover:text-primary">
+                Veelgestelde vragen
+              </Link>
+            </h2>
+          </nav>
         </div>
       </Section>
 
