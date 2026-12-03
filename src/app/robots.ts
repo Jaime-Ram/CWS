@@ -7,7 +7,7 @@ const isProduction = process.env.VERCEL_ENV === "production" || !process.env.VER
 export default function robots(): MetadataRoute.Robots {
   if (!isProduction) return { rules: [{ userAgent: "*", disallow: "/" }] };
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/"] }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/keystatic"] }],
     sitemap: `${site.url}/sitemap.xml`,
     host: site.url,
   };

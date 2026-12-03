@@ -80,6 +80,7 @@ export const menu = [
     ],
   },
   { label: "Veelgestelde vragen", href: "/veelgestelde-vragen" },
+  { label: "Kennisbank", href: "/kennisbank" },
   { label: "Reviews", href: "/reviews" },
   { label: "Contact", href: "/contact" },
 ] as const;

@@ -69,6 +69,7 @@ export default function Footer() {
                 </FooterLink>
               ))}
               <FooterLink href="/veelgestelde-vragen">Veelgestelde vragen</FooterLink>
+              <FooterLink href="/kennisbank">Kennisbank</FooterLink>
               <FooterLink href="/reviews">Reviews</FooterLink>
               <FooterLink href="/sitemap">Sitemap</FooterLink>
             </FooterColumn>
