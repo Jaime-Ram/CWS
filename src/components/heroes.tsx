@@ -18,25 +18,7 @@ export function HeroCentered({
   text: string;
   actions?: ReactNode;
 }) {
-  return (
-    <>
-      <TopBar />
-      <div className="relative mx-auto max-w-[1440px] px-5 pt-5 max-lg:px-4 max-lg:pt-4">
-        <Header variant="dark" />
-        <div className="relative overflow-hidden rounded-[24px] bg-grid-lines bg-contact-glow max-md:rounded-[18px]">
-          <div className="container-default relative">
-            <div className="mx-auto max-w-[620px] pb-44 pt-32 text-center max-lg:pt-28 max-md:pb-28 max-md:pt-20">
-              <h1 className="text-white">{title}</h1>
-              <p className="mx-auto mt-4 max-w-[520px] leading-[1.6em] text-neutral-300">{text}</p>
-              {actions && (
-                <div className="mt-7 flex flex-wrap items-center justify-center gap-5">{actions}</div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
-  );
+  return <DarkHero title={title} text={text} actions={actions} />;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -63,7 +45,7 @@ export function HeroSmall({
             <div className="max-w-[420px] pb-16 pt-36 max-lg:pt-32 max-md:pb-12 max-md:pt-28">
               <h1 className="text-white">{title}</h1>
               <p className="mt-4 text-[15px] leading-[1.6em] text-neutral-300">{text}</p>
-              {actions && <div className="mt-6 flex flex-wrap gap-3">{actions}</div>}
+              {actions && <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">{actions}</div>}
             </div>
           </div>
         </div>
@@ -105,7 +87,7 @@ function DarkHero({
                 {eyebrow && <div className="mb-3 text-[15px] font-medium text-neutral-300">{eyebrow}</div>}
                 <h1 className="text-white">{title}</h1>
                 {text && <p className="mt-4 text-[15px] leading-[1.6em] text-neutral-300">{text}</p>}
-                {actions && <div className="mt-6 flex flex-wrap gap-3">{actions}</div>}
+                {actions && <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">{actions}</div>}
               </div>
               {aside}
             </div>
