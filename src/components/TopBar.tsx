@@ -26,7 +26,7 @@ export default function TopBar() {
       <div className="container-default">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-2.5 text-[14px]">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
-          <ul className="flex items-center gap-3" aria-label="Volg ons">
+          <ul className="flex items-center gap-3 lg:absolute lg:left-5 lg:top-1/2 lg:-translate-y-1/2" aria-label="Volg ons">
             {socials.map((s) =>
               s.href ? (
                 <li key={s.label}>

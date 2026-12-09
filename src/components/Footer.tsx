@@ -67,6 +67,7 @@ export default function Footer() {
               <FooterLink href="/over-ons">Over ons</FooterLink>
               <FooterLink href="/diensten/legionella-uitbraak">Spoed bij een uitbraak</FooterLink>
               <FooterLink href="/privacyverklaring">Privacyverklaring</FooterLink>
+              <FooterLink href="/cookieverklaring">Cookieverklaring</FooterLink>
             </FooterColumn>
 
             <FooterColumn title="Contact">
@@ -132,6 +133,9 @@ export default function Footer() {
             <div className="flex flex-wrap gap-5">
               <Link href="/privacyverklaring" className="transition-opacity hover:opacity-70">
                 Privacyverklaring
+              </Link>
+              <Link href="/cookieverklaring" className="transition-opacity hover:opacity-70">
+                Cookieverklaring
               </Link>
               <Link href="/sitemap.xml" className="transition-opacity hover:opacity-70">
                 Sitemap

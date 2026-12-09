@@ -46,6 +46,8 @@ export default function HeroVideo({
         />
       )}
 
+      {/* Waas over de film 30% lichter (keuze klant, dec 2026) */}
+      <div className="absolute inset-0 opacity-70">
       {/* Donkere laag zodat de tekst leesbaar blijft, maar de beelden zichtbaar */}
       <div className="absolute inset-0 bg-neutral-800/35" />
       <div className="absolute inset-0 bg-gradient-to-r from-neutral-800 via-neutral-800/75 to-transparent" />
@@ -59,6 +61,7 @@ export default function HeroVideo({
             "radial-gradient(60% 45% at 88% 88%, rgba(0,16,53,0.72) 0%, rgba(0,16,53,0.45) 45%, rgba(0,16,53,0) 78%)",
         }}
       />
+      </div>
     </div>
   );
 }
