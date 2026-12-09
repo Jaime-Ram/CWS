@@ -61,13 +61,13 @@ export default function CookiePage() {
           </p>
 
           <h2>Welke soorten cookies gebruiken wij?</h2>
-          <p>Noodzakelijke cookies/ Functionele cookies</p>
+          <h3>Noodzakelijke cookies / Functionele cookies</h3>
           <p>Voor deze cookies is uw toestemming niet nodig.</p>
           <p>
             Deze cookies zijn noodzakelijk voor een goede werking van de website, deze worden altijd geplaatst
             (indien uw browserinstellingen dit toelaten).
           </p>
-          <p>Analytic cookies</p>
+          <h3>Analytic cookies</h3>
           <p>
             Via onze website worden cookies geplaatst van het Amerikaanse bedrijf Google, dit zijn Analytic
             cookies. Wij gebruiken deze dienst van Google om bij te houden hoe bezoekers onze website gebruiken.
@@ -94,7 +94,7 @@ export default function CookiePage() {
             Daarmee kan Google nagaan of u op een advertentie heeft geklikt. Hiervoor wordt ook uw IP-adres
             gebruikt. Google mag deze gegevens 180 dagen bewaren.
           </p>
-          <p>Tracking cookies/ Marketing cookies</p>
+          <h3>Tracking cookies / Marketing cookies</h3>
           <p>
             Daarnaast gebruiken wij tracking cookies voor gerichte bezoekersinformatie, om de website
             gebruikersvriendelijker en persoonlijker te maken.
@@ -129,7 +129,7 @@ export default function CookiePage() {
             onze website. Wij verwijzen u naar de websites van deze partijen indien u meer over de
             cookie-opslag van deze partijen wilt weten.
           </p>
-          <p>Cookies verwijderen/ instellingen aanpassen</p>
+          <h2>Cookies verwijderen / instellingen aanpassen</h2>
           <p>Wilt u geen of beperkte cookies?</p>
           <p>Dan kunt u verschillende dingen doen:</p>
           <ul>
@@ -139,7 +139,7 @@ export default function CookiePage() {
             </li>
             <li>
               U kunt in uw browser de opslag van cookies uitschakelen of opgeslagen cookies verwijderen, maar dit
-              kan leiden tot verminderde functionaliteit of vertraging in de website. . Hoe u de
+              kan leiden tot verminderde functionaliteit of vertraging in de website. Hoe u de
               browserinstellingen kunt aanpassen verschilt per browser. U kunt hiervoor de &apos;Help-functie&apos;
               in uw browser raadplegen. Alle geplaatste cookies worden bewaard zo lang als noodzakelijk is voor
               het doel waarvoor ze verzameld zijn. Op uw mobiele telefoon kunt u in de instellingen het
