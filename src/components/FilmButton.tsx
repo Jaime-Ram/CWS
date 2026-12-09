@@ -3,7 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Knop die de bedrijfsfilm met geluid opent in een venster over de pagina. */
-export default function FilmButton({ videoId, label }: { videoId: string; label: string }) {
+export default function FilmButton({
+  videoId,
+  label,
+  variant = "donker",
+}: {
+  videoId: string;
+  label: string;
+  /** donker = op de blauwe hero, licht = op een witte achtergrond */
+  variant?: "donker" | "licht";
+}) {
+  const licht = variant === "licht";
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
@@ -19,9 +29,9 @@ export default function FilmButton({ videoId, label }: { videoId: string; label:
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group inline-flex items-center gap-3 text-[15px] font-semibold text-white"
+        className={`group inline-flex items-center gap-3 text-[15px] font-semibold ${licht ? "text-neutral-800 hover:text-primary" : "text-white"}`}
       >
-        <span className="flex size-10 items-center justify-center rounded-full border border-white/30 bg-white/10 backdrop-blur-sm transition-colors group-hover:bg-white/20">
+        <span className={`flex size-10 items-center justify-center rounded-full transition-colors ${licht ? "bg-primary text-white group-hover:bg-primary-dark" : "border border-white/30 bg-white/10 backdrop-blur-sm group-hover:bg-white/20"}`}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="translate-x-[1.5px]">
             <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.79-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
           </svg>

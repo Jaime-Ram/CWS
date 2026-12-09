@@ -5,8 +5,7 @@ import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { site } from "@/data/site";
-import { services } from "@/data/services";
+import { dienstenMenu, site } from "@/data/site";
 import { branches } from "@/data/branches";
 import { PrimaryButton } from "./ui";
 
@@ -54,9 +53,9 @@ export default function Header({ variant = "light" }: { variant?: "light" | "dar
                 onOpen={() => setDropdown("diensten")}
                 onClose={() => setDropdown(null)}
                 linkColor={linkColor}
-                width="w-[600px]"
-                cols="grid-cols-2 gap-x-8 gap-y-1"
-                items={services.map((s) => ({ label: s.navName, href: `/diensten/${s.slug}` }))}
+                width="w-[860px]"
+                cols="grid-cols-[1fr_1fr_0.7fr] gap-x-6"
+                columns={dienstenMenu}
               />
               <NavDropdown
                 label="Branches"
@@ -123,6 +122,7 @@ function NavDropdown({
   width,
   cols,
   items,
+  columns,
 }: {
   label: string;
   href: string;
@@ -132,7 +132,9 @@ function NavDropdown({
   linkColor: string;
   width: string;
   cols: string;
-  items: { label: string; href: string }[];
+  items?: { label: string; href: string }[];
+  /** Losse blokken naast elkaar (links, midden, rechts) */
+  columns?: { label: string; href: string }[][];
 }) {
   return (
     <li onMouseEnter={onOpen} onMouseLeave={onClose} className="relative">
@@ -152,14 +154,18 @@ function NavDropdown({
         style={{ translate: open ? "-50% 0" : "-50% -8px" }}
       >
         <div className={`card grid p-6 ${cols}`}>
-          {items.map((i) => (
-            <Link
-              key={i.href}
-              href={i.href}
-              className="rounded-[6px] px-3 py-[7px] text-[14px] text-neutral-600 transition-colors hover:bg-neutral-200 hover:text-neutral-800"
-            >
-              {i.label}
-            </Link>
+          {(columns ?? [items ?? []]).map((col, i) => (
+            <div key={i} className={`grid content-start ${columns && i > 0 ? "border-l border-neutral-200 pl-6" : ""}`}>
+              {col.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-[6px] px-3 py-[4px] text-[14px] text-neutral-600 transition-colors hover:bg-neutral-200 hover:text-neutral-800"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           ))}
         </div>
       </div>

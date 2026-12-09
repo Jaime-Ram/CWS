@@ -55,3 +55,27 @@ export const nav = [
   { label: "Over ons", href: "/over-ons" },
   { label: "Contact", href: "/contact" },
 ] as const;
+
+/**
+ * Indeling van het menu Diensten volgens de klant (dec 2026): blok links, blok midden,
+ * blok rechts. Watermonsters overig en Koeltoren reinigen volgen zodra die pagina's er zijn.
+ */
+export const dienstenMenu: { label: string; href: string }[][] = [
+  [
+    { label: "Risico inventarisatie en beheersplan", href: "/diensten/risicoanalyse-en-beheersplan" },
+    { label: "Keerklepcontrole", href: "/diensten/keerklepcontrole" },
+    { label: "Sediment verwijderen uit boilers", href: "/diensten/sediment-verwijderen-uit-boilers" },
+    { label: "Boilers reinigen", href: "/diensten/boilerreiniging" },
+    { label: "Anti-legionella douchekoppen", href: "/diensten/legionella-douchekoppen" },
+    { label: "Watermonsters legionella", href: "/diensten/legionella-watermonsters" },
+  ],
+  [
+    { label: "Reiniging en desinfectie", href: "/diensten/reiniging-en-desinfectie" },
+    { label: "Stinkend drinkwater verhelpen", href: "/diensten/stinkend-drinkwater-verhelpen" },
+    { label: "Aanpassen drinkwaterinstallatie", href: "/diensten/aanpassen-drinkwaterinstallatie" },
+    { label: "Uitvoering beheersmaatregelen", href: "/diensten/uitvoering-beheersmaatregelen" },
+    { label: "Spoedhulp bij uitbraak", href: "/diensten/legionella-uitbraak" },
+    { label: "Thermisch desinfecteren", href: "/diensten/thermische-desinfectie" },
+  ],
+  [{ label: "Veelgestelde vragen", href: "/veelgestelde-vragen" }],
+];

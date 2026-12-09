@@ -1,11 +1,11 @@
 import Hero from "@/components/Hero";
+import Image from "next/image";
 import FilmButton from "@/components/FilmButton";
 import HeroVideo from "@/components/HeroVideo";
 import GoogleReviews from "@/components/GoogleReviews";
 import Certifications from "@/components/Certifications";
 import CtaSection from "@/components/CtaSection";
 import JsonLd from "@/components/JsonLd";
-import Media from "@/components/Media";
 import { AccordionTabs, NumberedAccordion } from "@/components/Tabs";
 import {
   FeaturedCard,
@@ -178,12 +178,7 @@ export default function HomePage() {
             <GoogleReviews />
           </>
         }
-        footnote={
-          <div className="flex w-full flex-wrap items-end justify-between gap-6">
-            <FilmButton videoId="iE9gWUet-lM" label="Bekijk onze bedrijfsfilm" />
-            <Certifications scale={1.1} />
-          </div>
-        }
+        footnote={<Certifications scale={1.1} />}
         background={
           <HeroVideo
             videoId="iE9gWUet-lM"
@@ -193,45 +188,76 @@ export default function HomePage() {
         }
       />
 
-      {/* Over ons */}
+      {/* Filmknop onder de hero (wens klant) */}
+      <div className="container-default pt-8 max-md:pt-6">
+        <FilmButton videoId="iE9gWUet-lM" label="Bekijk onze bedrijfsfilm" variant="licht" />
+      </div>
+
+      {/* Tekst van de klant met de twee foto's (dec 2026) */}
       <Section>
-        <SectionHead
-          eyebrow="Over Clean Watersystems"
-          title="Veilig drinkwater vraagt meer dan een vinkje op papier"
-          cta={<SecondaryButton href="/over-ons">Over ons</SecondaryButton>}
-        />
-        <div className="divider my-10" />
-        <div className="overflow-hidden rounded-[24px] max-md:rounded-[18px]">
-          <Media
-            src="/images/fotos/handen-onder-kraan.jpg"
-            alt="Handen wassen met schoon stromend kraanwater"
-            ratio="21/10"
-            className="w-full max-md:aspect-[16/9]"
-            priority
-          />
-        </div>
-        <div className="mt-10 grid grid-cols-[1fr_1fr_auto_auto] gap-12 max-lg:grid-cols-2 max-sm:grid-cols-1 max-sm:gap-8">
-          <p className="leading-[1.65em]">
-            Tussen de watermeter en de kraan ligt een installatie die volgens de geldende
-            regels aangelegd, onderhouden en beheerd moet worden. Gaat daar iets mis, dan
-            merkt u dat pas als de meting binnenkomt.
-          </p>
-          <p className="leading-[1.65em]">
-            Clean Watersystems houdt zich sinds {site.founded} bezig met
-            legionellapreventie en kent drinkwaterinstallaties van binnenuit. Dat geeft u
-            snel en onderbouwd advies, met een blijvend resultaat als doel.
-          </p>
-          <div>
-            <div className="text-[48px] font-semibold leading-none text-cta max-md:text-[36px]">
-              {site.founded}
+        <div className="grid grid-cols-[1fr_1.15fr] items-start gap-14 max-lg:grid-cols-1 max-lg:gap-10">
+          <div className="grid grid-cols-2 gap-4 lg:sticky lg:top-8">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[18px]">
+              <Image
+                src="/images/fotos/douche-veilig-drinkwater.jpg"
+                alt="Man onder een douche met schoon drinkwater"
+                fill
+                sizes="(max-width: 1023px) 50vw, 25vw"
+                className="object-cover"
+              />
             </div>
-            <div className="mt-2 text-[15px] text-neutral-600">Actief sinds</div>
+            <div className="relative mt-12 aspect-[4/5] overflow-hidden rounded-[18px] max-sm:mt-6">
+              <Image
+                src="/images/fotos/handen-wassen-kraanwater.jpg"
+                alt="Handen wassen onder de kraan met schoon kraanwater"
+                fill
+                sizes="(max-width: 1023px) 50vw, 25vw"
+                className="object-cover"
+              />
+            </div>
           </div>
           <div>
-            <div className="text-[48px] font-semibold leading-none text-cta max-md:text-[36px]">
-              24u
+            <h2>Veilig drinkwater begint bij een goed functionerende drinkwaterinstallatie</h2>
+            <div className="mt-6 grid gap-4 leading-[1.65em]">
+              <p>
+                Tussen de watermeter en de kraan bevindt zich een complete drinkwaterinstallatie. Een installatie
+                die veilig moet functioneren en volgens de geldende voorschriften moet worden aangelegd,
+                onderhouden en beheerd. Achterstallig onderhoud, vervuiling, verkeerde aansluitingen of technische
+                gebreken kunnen de waterkwaliteit in gevaar brengen en gezondheidsrisico&apos;s veroorzaken.
+              </p>
+              <p>
+                Clean Water Systems houdt zich sinds 2008 bezig met legionellapreventie en het reinigen, controleren
+                en verbeteren van drinkwaterinstallaties. Dankzij onze ruime praktijkervaring herkennen wij
+                mogelijke risico&apos;s en weten wij hoe deze technisch kunnen worden onderzocht en aangepakt.
+              </p>
+              <p>
+                Wij kijken verder dan alleen de controle. We beoordelen de technische situatie, signaleren mogelijke
+                tekortkomingen en adviseren over passende maatregelen. Waar nodig voeren wij de werkzaamheden zelf
+                uit.
+              </p>
             </div>
-            <div className="mt-2 text-[15px] text-neutral-600">Respons bij een uitbraak</div>
+            <h3 className="mt-10 text-[24px]">Complete ondersteuning op het gebied van waterveiligheid</h3>
+            <div className="mt-4 grid gap-4 leading-[1.65em]">
+              <p>
+                Van het controleren van terugstroombeveiligingen en het reinigen en desinfecteren van waterleidingen
+                tot het opsporen van risicovolle situaties en het aanpassen van drinkwaterinstallaties.
+              </p>
+              <p>
+                Wij ondersteunen bedrijven, instellingen en vastgoedeigenaren bij uiteenlopende vraagstukken rondom
+                de veiligheid en kwaliteit van drinkwater.
+              </p>
+              <p>
+                Of het nu gaat om een periodieke controle, een bestaande legionellaoverschrijding, vervuiling in de
+                leidingen of het oplossen van technische gebreken: wij denken met u mee en stemmen onze
+                werkzaamheden af op de situatie.
+              </p>
+              <p className="font-semibold text-neutral-800">
+                Eén aanspreekpunt voor praktische oplossingen en een veilige drinkwaterinstallatie.
+              </p>
+            </div>
+            <div className="mt-8">
+              <PrimaryButton href="/contact">Vraag vrijblijvend een offerte aan</PrimaryButton>
+            </div>
           </div>
         </div>
       </Section>

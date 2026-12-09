@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import { PrimaryButton } from "./ui";
 import { site } from "@/data/site";
-import { services } from "@/data/services";
+import { dienstenMenu } from "@/data/site";
 import { branches } from "@/data/branches";
 
 export default function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -72,7 +72,7 @@ export default function MobileMenu({ open, onClose }: { open: boolean; onClose: 
     <nav aria-label="Mobiele hoofdnavigatie" className="mobile-navigation-scroll">
       <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-neutral-500">Ontdek Clean Watersystems</p>
       {navLink("/", "Home")}
-      {group("Diensten", "/diensten", services.map(s => ({ label: s.navName, href: `/diensten/${s.slug}` })))}
+      {group("Diensten", "/diensten", dienstenMenu.flat())}
       {group("Branches", "/branches", branches.map(b => ({ label: b.name, href: `/branches/${b.slug}` })))}
       {navLink("/legionellapreventie", "Legionellapreventie")}
       {navLink("/kenniscentrum", "Kenniscentrum")}
