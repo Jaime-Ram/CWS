@@ -26,12 +26,15 @@ export default function Header({ variant = "light" }: { variant?: "light" | "dar
     setDropdown(null);
   }, [pathname]);
 
-  const dark = variant === "dark";
-  const linkColor = dark ? "text-white/85 hover:text-white" : "text-neutral-800 hover:text-primary";
+  // Overlay = over de donkere hero van de homepage. Op de andere pagina's een blauwe balk
+  // met wit logo en witte tekst (wens klant, dec 2026).
+  const overlay = variant === "dark";
+  const dark = true;
+  const linkColor = "text-white/85 hover:text-white";
 
   return (
     <header
-      className={`${dark ? "absolute inset-x-5 top-5 z-[999] max-lg:inset-x-4 max-lg:top-4" : "relative z-[999] border-b border-neutral-200 bg-white"}`}
+      className={`${overlay ? "absolute inset-x-5 top-5 z-[999] max-lg:inset-x-4 max-lg:top-4" : "relative z-[999] bg-neutral-800"}`}
     >
       <div className="container-default">
         <div className="flex items-center justify-between gap-6 py-6">
