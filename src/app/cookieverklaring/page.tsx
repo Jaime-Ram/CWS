@@ -16,14 +16,14 @@ export const metadata = {
 export default function CookiePage() {
   return (
     <>
-      <Hero compact title="Cookieverklaring" />
+      <Hero
+        compact
+        title="Cookieverklaring"
+        text="Onze website maakt gebruik van cookies, wij vinden het belangrijk u te informeren over het gebruik van cookies op onze website omdat deze privacygevoelige informatie kan bewaren."
+      />
       <Section>
         <Breadcrumbs items={[{ label: "Cookieverklaring", href: "/cookieverklaring" }]} />
         <article className="prose-cws max-w-[720px]">
-          <p>
-            Onze website maakt gebruik van cookies, wij vinden het belangrijk u te informeren over het gebruik
-            van cookies op onze website omdat deze privacygevoelige informatie kan bewaren.
-          </p>
 
           <h2>Wat zijn cookies?</h2>
           <p>
