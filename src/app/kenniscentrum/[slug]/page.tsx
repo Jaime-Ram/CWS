@@ -67,7 +67,7 @@ export default async function ArticlePage({
         }
       />
 
-      <Section className="pt-0">
+      <Section>
         <Breadcrumbs
           items={[
             { label: "Kenniscentrum", href: "/kenniscentrum" },

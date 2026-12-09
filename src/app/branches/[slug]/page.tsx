@@ -66,7 +66,7 @@ export default async function BranchPage({
         }
       />
 
-      <Section className="pt-0">
+      <Section>
         <Breadcrumbs
           items={[
             { label: "Branches", href: "/branches" },

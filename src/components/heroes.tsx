@@ -73,6 +73,51 @@ export function HeroSmall({
 }
 
 /* -------------------------------------------------------------------------- */
+/*  DarkHero — grote donkere kaart zoals op Diensten. Alle hero's hieronder     */
+/*  (HeroLight, HeroPost, HeroPanel) gebruiken deze, zodat elke pagina          */
+/*  dezelfde bovenkant heeft (dec 2026).                                       */
+/* -------------------------------------------------------------------------- */
+
+function DarkHero({
+  eyebrow,
+  title,
+  text,
+  actions,
+  aside,
+  footer,
+}: {
+  eyebrow?: ReactNode;
+  title: string;
+  text?: string;
+  actions?: ReactNode;
+  aside?: ReactNode;
+  footer?: ReactNode;
+}) {
+  return (
+    <>
+      <TopBar />
+      <div className="relative mx-auto max-w-[1440px] px-5 pt-5 max-lg:px-4 max-lg:pt-4">
+        <Header variant="dark" />
+        <div className="relative overflow-hidden rounded-[24px] bg-grid-lines bg-hero-sweep max-md:rounded-[18px]">
+          <div className="container-default relative">
+            <div className={`grid items-end gap-12 pb-16 pt-36 max-lg:pt-32 max-md:pb-12 max-md:pt-28 ${aside ? "grid-cols-[1fr_1fr] max-lg:grid-cols-1 max-lg:gap-8" : ""}`}>
+              <div className="max-w-[520px]">
+                {eyebrow && <div className="mb-3 text-[15px] font-medium text-neutral-300">{eyebrow}</div>}
+                <h1 className="text-white">{title}</h1>
+                {text && <p className="mt-4 text-[15px] leading-[1.6em] text-neutral-300">{text}</p>}
+                {actions && <div className="mt-6 flex flex-wrap gap-3">{actions}</div>}
+              </div>
+              {aside}
+            </div>
+            {footer && <div className="pb-10 max-md:pb-6">{footer}</div>}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
 /*  HeroLight — de kop van de Blog-pagina: lichte pagina, gecentreerde titel.   */
 /* -------------------------------------------------------------------------- */
 
@@ -85,21 +130,7 @@ export function HeroLight({
   title: string;
   text: string;
 }) {
-  return (
-    <>
-      <TopBar />
-      <Header variant="light" />
-      <section className="pb-16 pt-16 max-md:pb-10 max-md:pt-10">
-        <div className="container-default">
-          <div className="mx-auto max-w-[620px] text-center">
-            {eyebrow && <div className="eyebrow mb-2">{eyebrow}</div>}
-            <h1>{title}</h1>
-            <p className="mx-auto mt-4 max-w-[540px] leading-[1.6em]">{text}</p>
-          </div>
-        </div>
-      </section>
-    </>
-  );
+  return <DarkHero eyebrow={eyebrow} title={title} text={text} />;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -125,32 +156,22 @@ export function HeroPost({
   card?: ReactNode;
 }) {
   return (
-    <>
-      <TopBar />
-      <Header variant="light" />
-      <section className="pb-20 pt-10 max-lg:pb-14">
-        <div className="container-default">
-          <div className="grid grid-cols-[1fr_1.05fr] items-start gap-12 max-lg:grid-cols-1 max-lg:gap-8">
-            <div>
-              <div className="mb-5 flex flex-wrap items-center gap-3">
-                <Badge>{badge}</Badge>
-                {meta && <span className="text-[15px] text-neutral-500">{meta}</span>}
-              </div>
-              <h1>{title}</h1>
-              <p className="mt-4 max-w-[520px] leading-[1.6em]">{text}</p>
-              {card && (
-                <div className="card mt-8 flex flex-wrap items-center justify-between gap-6 p-6 max-sm:p-5">
-                  {card}
-                </div>
-              )}
-            </div>
-            <div className="overflow-hidden rounded-[24px] max-md:rounded-[18px]">
-              <Media src={image} alt={imageAlt} ratio="4/3" className="w-full" priority />
-            </div>
-          </div>
+    <DarkHero
+      eyebrow={
+        <>
+          {badge}
+          {meta && <span className="text-neutral-400"> · {meta}</span>}
+        </>
+      }
+      title={title}
+      text={text}
+      actions={card && <div className="card flex flex-wrap items-center justify-between gap-6 p-6 max-sm:p-5">{card}</div>}
+      aside={
+        <div className="overflow-hidden rounded-[20px] max-md:rounded-[16px]">
+          <Media src={image} alt={imageAlt} ratio="4/3" className="w-full" priority />
         </div>
-      </section>
-    </>
+      }
+    />
   );
 }
 
@@ -171,35 +192,21 @@ export function HeroPanel({
   details: { label: string; value: string }[];
 }) {
   return (
-    <>
-      <TopBar />
-      <Header variant="light" />
-      <section className="pb-20 pt-6 max-lg:pb-14">
-        <div className="container-default">
-          <div className="rounded-[24px] bg-neutral-200/70 p-10 max-md:rounded-[18px] max-sm:p-5">
-            <div className="mx-auto max-w-[620px] py-12 text-center max-md:py-8">
-              {eyebrow && (
-                <div className="mb-5 flex justify-center">
-                  <Badge>{eyebrow}</Badge>
-                </div>
-              )}
-              <h1>{title}</h1>
-              <p className="mx-auto mt-4 max-w-[540px] leading-[1.6em]">{text}</p>
-            </div>
-            <div className="card flex flex-wrap items-center gap-x-16 gap-y-6 p-8 max-sm:gap-x-10 max-sm:p-6">
-              <span className="text-[20px] font-semibold text-neutral-800">Kenmerken</span>
-              {details.map((d) => (
-                <span key={d.label}>
-                  <span className="block text-[14px] text-neutral-500">{d.label}</span>
-                  <span className="mt-0.5 block text-[15px] font-semibold text-neutral-800">
-                    {d.value}
-                  </span>
-                </span>
-              ))}
-            </div>
-          </div>
+    <DarkHero
+      eyebrow={eyebrow}
+      title={title}
+      text={text}
+      footer={
+        <div className="card flex flex-wrap items-center gap-x-16 gap-y-6 p-8 max-sm:gap-x-10 max-sm:p-6">
+          <span className="text-[20px] font-semibold text-neutral-800">Kenmerken</span>
+          {details.map((d) => (
+            <span key={d.label}>
+              <span className="block text-[14px] text-neutral-500">{d.label}</span>
+              <span className="mt-0.5 block text-[15px] font-semibold text-neutral-800">{d.value}</span>
+            </span>
+          ))}
         </div>
-      </section>
-    </>
+      }
+    />
   );
 }

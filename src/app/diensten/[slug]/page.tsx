@@ -58,7 +58,7 @@ export default async function ServicePage({
         ]}
       />
 
-      <Section className="pt-0">
+      <Section>
         <Breadcrumbs
           items={[
             { label: "Diensten", href: "/diensten" },

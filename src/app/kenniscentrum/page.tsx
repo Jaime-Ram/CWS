@@ -38,7 +38,7 @@ export default function KenniscentrumPage() {
       />
 
       {/* Uitgelicht: grote kaart links, twee items en de nieuwsbrief rechts */}
-      <section className="pb-20 max-md:pb-12">
+      <section className="pb-20 pt-[100px] max-lg:pt-[72px] max-md:pb-12 max-md:pt-14">
         <div className="container-default">
           <Breadcrumbs items={[{ label: "Kenniscentrum", href: "/kenniscentrum" }]} />
           <div className="grid grid-cols-[1.2fr_1fr] gap-6 max-lg:grid-cols-1">

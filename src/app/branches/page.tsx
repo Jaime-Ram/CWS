@@ -29,7 +29,7 @@ export default function BranchesPage() {
         text="De wet is voor iedereen gelijk, de praktijk niet. Een camping vraagt een andere aanpak dan een verpleeghuis of een productiehal."
       />
 
-      <Section className="pt-0">
+      <Section>
         <Breadcrumbs items={[{ label: "Branches", href: "/branches" }]} />
         <div className="grid grid-cols-4 gap-5 max-lg:grid-cols-2 max-sm:grid-cols-1">
           {branches.map((b) => (
