@@ -173,22 +173,6 @@ export function HeroPanel({
   text: string;
   details: { label: string; value: string }[];
 }) {
-  return (
-    <DarkHero
-      eyebrow={eyebrow}
-      title={title}
-      text={text}
-      footer={
-        <div className="card flex flex-wrap items-center gap-x-16 gap-y-6 p-8 max-sm:gap-x-10 max-sm:p-6">
-          <span className="text-[20px] font-semibold text-neutral-800">Kenmerken</span>
-          {details.map((d) => (
-            <span key={d.label}>
-              <span className="block text-[14px] text-neutral-500">{d.label}</span>
-              <span className="mt-0.5 block text-[15px] font-semibold text-neutral-800">{d.value}</span>
-            </span>
-          ))}
-        </div>
-      }
-    />
-  );
+  // Het blok "Kenmerken" (details) is weggehaald op verzoek (dec 2026).
+  return <DarkHero eyebrow={eyebrow} title={title} text={text} />;
 }

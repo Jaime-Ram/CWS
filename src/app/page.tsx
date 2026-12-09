@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import FilmButton from "@/components/FilmButton";
 import HeroVideo from "@/components/HeroVideo";
 import GoogleReviews from "@/components/GoogleReviews";
 import Certifications from "@/components/Certifications";
@@ -150,6 +151,7 @@ export default function HomePage() {
         actions={
           <>
             <PrimaryButton href="/contact">Vrijblijvend advies</PrimaryButton>
+            <FilmButton videoId="iE9gWUet-lM" label="Bekijk onze bedrijfsfilm" />
             <GoogleReviews />
           </>
         }
