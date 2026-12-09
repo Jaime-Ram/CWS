@@ -127,7 +127,7 @@ export default function Footer() {
 
           <div className="flex flex-wrap items-center justify-between gap-4 py-6 text-[14px] text-primary-dark/70">
             <p>
-              © {year} {site.legalName} · {site.tagline} · Alle rechten voorbehouden.
+              © {year} Clean Water Systems B.V. · {site.tagline} · Alle rechten voorbehouden.
             </p>
             <div className="flex flex-wrap gap-5">
               <Link href="/privacyverklaring" className="transition-opacity hover:opacity-70">

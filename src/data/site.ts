@@ -29,8 +29,7 @@ export const site = {
     linkedin:
       "https://www.linkedin.com/in/clean-water-systems-viktoriya-copier-761ab63b0/",
     youtube: "https://www.youtube.com/channel/UCmJ5oT7GAlu6drtkdvx1WRQ",
-    // Nog op te vragen bij de klant; zonder adres wordt het icoon niet getoond.
-    facebook: "" as string,
+    facebook: "https://www.facebook.com/p/Clean-Water-Systems-100064131571091/" as string,
   },
   stats: [
     { value: 2008, suffix: "", label: "Actief sinds" },
