@@ -349,18 +349,7 @@
 }
 
 /* Fijne rasterlijnen zoals in de template-achtergronden. */
-.bg-grid-lines::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0.055) 1px,
-    transparent 1px
-  );
-  background-size: 72px 100%;
-}
+/* Verticale lijnen in de donkere vlakken weggehaald op verzoek (dec 2026). */
 
 /* Mobile navigation lives in the browser's top layer, above clipped heroes. */
 .mobile-navigation {
