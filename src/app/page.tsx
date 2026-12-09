@@ -46,28 +46,52 @@ export const metadata = pageMetadata({
 
 const homeFaqs = [
   {
-    q: "Wanneer is een legionella risicoanalyse verplicht?",
-    a: "Voor prioritaire instellingen zoals ziekenhuizen, zorginstellingen, hotels, campings, jachthavens, zwembaden, justitiële inrichtingen en asielzoekerscentra is een risicoanalyse en beheersplan wettelijk verplicht. Andere gebouweigenaren vallen onder de zorgplicht uit de Drinkwaterwet en zijn ook verantwoordelijk voor de waterkwaliteit.",
+    q: "Welke werkzaamheden voeren jullie uit?",
+    a: "Wij houden ons bezig met legionellapreventie en het reinigen, controleren en verbeteren van drinkwaterinstallaties. Onze werkzaamheden bestaan onder andere uit keerklepcontroles, boilerreiniging, waterleidingreiniging, desinfectiewerkzaamheden en technische aanpassingen aan drinkwaterinstallaties.",
   },
   {
-    q: "Wat doe ik bij een legionella-overschrijding?",
-    a: "Beperk eerst de blootstelling door risicovolle tappunten buiten gebruik te stellen. Achterhaal daarna de oorzaak en voer een beheersmaatregel uit, zoals spoelen, temperatuurcorrectie of desinfectie. Bemonster vervolgens opnieuw. Boven 1000 kve/l geldt voor prioritaire instellingen een meldplicht bij de Inspectie Leefomgeving en Transport.",
+    q: "Voor welke bedrijven en instellingen werken jullie?",
+    a: "Wij werken voor uiteenlopende opdrachtgevers, waaronder bedrijven, zorginstellingen, vastgoedbeheerders, hotels, winkels, kantoren en andere utiliteitsgebouwen. Onze werkzaamheden worden afgestemd op de technische situatie en de specifieke behoeften van de opdrachtgever.",
   },
   {
-    q: "Hoe vaak moet een keerklep gecontroleerd worden?",
-    a: "Waterwerkblad 1.4G gaat uit van een jaarlijkse controle van de terugstroombeveiligingen. Voor bepaalde typen beveiliging of risicovolle toepassingen kan een kortere interval gelden. Dit wordt vastgelegd in uw beheersplan.",
+    q: "In welke regio zijn jullie werkzaam?",
+    a: "Wij voeren werkzaamheden uit door heel Nederland. Afhankelijk van de aard en omvang van de opdracht verzorgen wij zowel eenmalige werkzaamheden als terugkerende controles en onderhoud.",
   },
   {
-    q: "Hoe snel kunnen jullie ter plaatse zijn bij een uitbraak?",
-    a: "Bij een aangetoonde overschrijding of uitbraak voeren wij indien nodig binnen 24 uur een desinfectie uit. Bel in dat geval direct, ook buiten kantooruren.",
+    q: "Wat kan ik doen bij een legionellaoverschrijding?",
+    a: "Wanneer legionellabacteriën worden aangetoond in een watermonster, is het belangrijk om snel en gericht te handelen. De benodigde maatregelen zijn afhankelijk van de aangetroffen concentratie, de installatie en de geldende voorschriften. Wij kunnen de situatie beoordelen, mogelijke oorzaken onderzoeken en passende reinigings- en desinfectiewerkzaamheden uitvoeren.",
   },
   {
-    q: "Werken jullie in heel Nederland?",
-    a: "Ja. Vanuit Schoonhoven werken wij landelijk, voor zowel eenmalige opdrachten als doorlopende beheercontracten.",
+    q: "Waarom is het reinigen en desinfecteren van drinkwaterleidingen belangrijk?",
+    a: "In drinkwaterleidingen kunnen zich na verloop van tijd biofilm, sediment en andere vervuilingen ophopen. Deze kunnen de waterkwaliteit negatief beïnvloeden en omstandigheden creëren waarin bacteriën zich kunnen ontwikkelen. Een grondige reiniging en passende desinfectie helpen om deze vervuiling te verwijderen en de hygiënische staat van de installatie te verbeteren.",
   },
   {
-    q: "Wat kost een risicoanalyse en beheersplan?",
-    a: "Dat hangt af van het aantal tappunten, de bouwlagen en de complexiteit van de installatie. Wij maken op basis van een korte inventarisatie vooraf een vaste prijs, zodat u niet voor verrassingen komt te staan.",
+    q: "Wat is een keerklepcontrole en waarom is deze belangrijk?",
+    a: "Een keerklepcontrole is een controle van terugstroombeveiligingen die voorkomen dat verontreinigd water terugstroomt naar het drinkwaterleidingnet. Tijdens de controle beoordelen wij de werking, technische staat en geschiktheid van de aanwezige beveiligingen. Na afloop ontvangt u een rapportage met de bevindingen.",
+  },
+  {
+    q: "Wanneer moet een boiler worden gereinigd?",
+    a: "Wanneer spuien onvoldoende resultaat oplevert, kan een grondige inwendige boilerreiniging noodzakelijk zijn. Hierbij worden kalkaanslag, sediment en biofilm verwijderd. Indien nodig wordt het boilerreservoir aanvullend gedesinfecteerd.",
+  },
+  {
+    q: "Kunnen jullie ook technische gebreken aan drinkwaterinstallaties herstellen?",
+    a: "Ja. Naast controles en reinigingswerkzaamheden kunnen wij ook technische gebreken beoordelen en waar mogelijk herstellen. Denk bijvoorbeeld aan het verwijderen van dode leidingdelen, het aanpassen van onjuiste aansluitingen en het verbeteren van bestaande leidingconfiguraties.",
+  },
+  {
+    q: "Hoe weet ik of mijn drinkwaterinstallatie aan de geldende voorschriften voldoet?",
+    a: "Dit kan worden beoordeeld aan de hand van onder andere de aanleg, het leidingverloop, de toegepaste terugstroombeveiligingen, de temperatuurbeheersing en de technische staat van de installatie. Wij kunnen de situatie onderzoeken, eventuele tekortkomingen signaleren en adviseren over passende verbetermaatregelen.",
+  },
+  {
+    q: "Kan ik jullie inschakelen voor een eenmalige opdracht?",
+    a: "Ja. U kunt ons inschakelen voor zowel eenmalige werkzaamheden als terugkerende controles en onderhoud. Ook bij acute problemen, zoals een legionellaoverschrijding of ernstige vervuiling van een drinkwaterinstallatie, kunt u contact met ons opnemen.",
+  },
+  {
+    q: "Ontvang ik na de werkzaamheden een rapportage?",
+    a: "Ja. Afhankelijk van de uitgevoerde werkzaamheden ontvangt u een rapportage met de uitgevoerde werkzaamheden, relevante bevindingen, eventuele foto's en geconstateerde aandachtspunten. Zo beschikt u over een overzicht voor uw technische administratie.",
+  },
+  {
+    q: "Hoe kan ik een offerte aanvragen?",
+    a: "U kunt vrijblijvend een offerte aanvragen via ons offerteformulier. Omschrijf kort de situatie en de gewenste werkzaamheden. Indien beschikbaar kunt u aanvullende informatie of foto's meesturen. Op basis daarvan nemen wij contact met u op om de mogelijkheden te bespreken.",
   },
 ];
 
@@ -151,11 +175,15 @@ export default function HomePage() {
         actions={
           <>
             <PrimaryButton href="/contact">Vrijblijvend advies</PrimaryButton>
-            <FilmButton videoId="iE9gWUet-lM" label="Bekijk onze bedrijfsfilm" />
             <GoogleReviews />
           </>
         }
-        footnote={<Certifications scale={1.1} />}
+        footnote={
+          <div className="flex w-full flex-wrap items-end justify-between gap-6">
+            <FilmButton videoId="iE9gWUet-lM" label="Bekijk onze bedrijfsfilm" />
+            <Certifications scale={1.1} />
+          </div>
+        }
         background={
           <HeroVideo
             videoId="iE9gWUet-lM"
@@ -332,12 +360,14 @@ export default function HomePage() {
       {/* Veelgestelde vragen */}
       <Section className="pt-0">
         <SectionHead
-          eyebrow="Veelgestelde vragen"
-          title="De vragen die wij het vaakst krijgen"
+          title="Veelgestelde vragen over drinkwaterinstallaties en legionellapreventie"
           cta={<SecondaryButton href="/veelgestelde-vragen">Alle vragen</SecondaryButton>}
         />
         <div className="mt-12">
           <NumberedAccordion items={homeFaqs} />
+        </div>
+        <div className="mt-10">
+          <PrimaryButton href="/contact">Vraag vrijblijvend een offerte aan</PrimaryButton>
         </div>
       </Section>
 
