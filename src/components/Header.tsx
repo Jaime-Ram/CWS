@@ -32,9 +32,13 @@ export default function Header({ variant = "light" }: { variant?: "light" | "dar
   const dark = true;
   const linkColor = "text-white/85 hover:text-white";
 
-  return (
+  const header = (
     <header
-      className={`${overlay ? "absolute inset-x-5 top-5 z-[999] max-lg:inset-x-4 max-lg:top-4" : "relative z-[999] bg-neutral-800"}`}
+      className={
+        overlay
+          ? "absolute inset-x-5 top-5 z-[999] max-lg:inset-x-4 max-lg:top-4"
+          : "relative z-[999] rounded-[24px] bg-neutral-800 bg-grid-lines max-md:rounded-[18px]"
+      }
     >
       <div className="container-default">
         <div className="flex items-center justify-between gap-6 py-6">
@@ -102,6 +106,11 @@ export default function Header({ variant = "light" }: { variant?: "light" | "dar
       <MobileMenu open={open} onClose={() => setOpen(false)} />
     </header>
   );
+
+  // Zelfde afgeronde blauwe kaart en marges als de hero op de homepage, zodat elke
+  // pagina bovenaan hetzelfde oogt.
+  if (overlay) return header;
+  return <div className="relative z-[999] mx-auto max-w-[1440px] px-5 pt-5 max-lg:px-4 max-lg:pt-4">{header}</div>;
 }
 
 function NavDropdown({
