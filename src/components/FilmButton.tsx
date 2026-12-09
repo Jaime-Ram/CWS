@@ -19,8 +19,13 @@ export default function FilmButton({ videoId, label }: { videoId: string; label:
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="text-[15px] font-medium text-white underline underline-offset-4 transition-opacity hover:opacity-80"
+        className="group inline-flex items-center gap-2.5 text-[15px] font-medium text-white transition-opacity hover:opacity-80"
       >
+        <span className="flex size-8 items-center justify-center rounded-full bg-white text-primary transition-transform group-hover:scale-105">
+          <svg width="10" height="12" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 12 0 24V0l19 12z" />
+          </svg>
+        </span>
         {label}
       </button>
 
